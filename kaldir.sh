@@ -74,4 +74,15 @@ fi
 set -- $ILET
 
 cd "$(dirname "$KALDIR_SCRIPT")"
-exec sh demo-kaldir.sh "$@"
+sh demo-kaldir.sh "$@"
+
+# Eski paketlerdeki demo-kaldir.sh, --imaj ile yalnız demo-* imajlarını siler;
+# müşteri imajı (vision/runtime:musteri-*) burada silinir.
+case " $ILET " in
+    *" --imaj "*)
+        kalan=$(docker images --format '{{.Repository}}:{{.Tag}}' 2>/dev/null | grep '^vision/runtime:musteri-' || true)
+        for t in $kalan; do
+            docker rmi "$t" >/dev/null 2>&1 || error "Uygulama imajı silinemedi ($t). Bu imajı kullanan başka bir kapsayıcı varsa önce onu durdurun, sonra komutu yeniden çalıştırın."
+            echo "Uygulama imajı silindi: $t"
+        done ;;
+esac

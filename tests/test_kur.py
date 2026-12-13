@@ -451,6 +451,33 @@ def test_h_kaldir_secenekleri_iletir(ortam, tmp_path):
     assert Path(ortam["KAL_STUB_LOG"]).read_text().splitlines() == ["--veri-sil", "--imaj"]
 
 
+FAKE_DOCKER_IMAJLAR = """#!/bin/sh
+echo "docker $*" >> "$FAKE_DOCKER_LOG"
+case "$1" in
+  images) printf 'vision/runtime:musteri-f668003a\nvision/runtime:internal-trial\nother/image:musteri-x\n' ;;
+esac
+exit 0
+"""
+
+
+def test_h_kaldir_imaj_musteri_imajini_siler(ortam, tmp_path, sahte_bin):
+    """(h) --imaj: eski demo-kaldir.sh'nin bıraktığı vision/runtime:musteri-* imajı silinir, diğerleri kalır."""
+    _write(sahte_bin / "docker", FAKE_DOCKER_IMAJLAR, executable=True)
+    hedef = tmp_path / "kk"
+    kok = hedef / PAKET[: -len(".tar.gz")]
+    _write(kok / "demo-kaldir.sh", STUB_KALDIR, executable=True)
+
+    sonuc = calistir(KALDIR, ["--klasor", str(hedef), "--imaj"], ortam)
+    assert sonuc.returncode == 0, sonuc.stderr
+    rmi = [s for s in Path(ortam["FAKE_DOCKER_LOG"]).read_text().splitlines() if s.startswith("docker rmi")]
+    assert rmi == ["docker rmi vision/runtime:musteri-f668003a"]
+
+    Path(ortam["FAKE_DOCKER_LOG"]).write_text("")
+    sonuc = calistir(KALDIR, ["--klasor", str(hedef), "--veri-sil"], ortam)
+    assert sonuc.returncode == 0, sonuc.stderr
+    assert "docker rmi" not in Path(ortam["FAKE_DOCKER_LOG"]).read_text()
+
+
 def test_h_kaldir_klasor_yok(ortam, tmp_path):
     """(h) Klasör yoksa temiz bir HATA verilir."""
     sonuc = calistir(KALDIR, ["--klasor", str(tmp_path / "yok")], ortam)
