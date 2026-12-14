@@ -157,7 +157,7 @@ Deneme sırasında makineye veya PLC'ye hiçbir sinyal gönderilmez.
 
 ## 7. Lisans
 
-Lisanssız kullanımda Tasarım ve video denemesi **süresiz ve ücretsiz** çalışır. Canlı üretim (**NÖBET**: kamera + PLC ile denetim) lisans ister. Ayrıntılar: [LISANS.md](LISANS.md).
+HEZARFEN ticari bir yazılımdır: **30 gün ücretsiz** denenebilir, sonrasında ticari lisans gerekir. Deneme süresince canlı üretim (**NÖBET**: kamera + PLC ile denetim) dahil bütün özellikler açıktır. Ayrıntılar: [LISANS.md](LISANS.md).
 
 1. Yönetici hesabıyla **Yönetim → Lisans** bölümünü açın.
 2. **Lisans isteğini indir**'e basın. İnen `hezarfen-lisans-istegi-….json` dosyası yalnız bu bilgisayarı tanıtır; parola veya proje bilgisi içermez. (İnmezse **Parmak izini kopyala** ile kopyalanan metni kullanın.)
