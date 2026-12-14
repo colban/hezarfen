@@ -13,6 +13,12 @@
 
 ---
 
+## Tanıtım videosu
+
+[![HEZARFEN tanıtım videosu (1 dk 25 sn, sesli)](docs/img/video-kapak.png)](docs/video/HEZARFEN-tanitim.mp4)
+
+*Görsele tıklayıp videoyu izleyin. Videodaki bütün görüntüler yapay örnek görüntülerdir.*
+
 ## HEZARFEN nedir?
 
 HEZARFEN, üretim hattında **parça var mı, doğru mu, kusurlu mu** sorusunu kamerayla yanıtlayan bir görüntü denetim yazılımıdır. [ÇOLBAN Elektrik Otomasyon](https://www.colban.com.tr) tarafından geliştirilir.
