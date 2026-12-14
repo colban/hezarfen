@@ -15,9 +15,9 @@
 
 ## Tanıtım videosu
 
-[![HEZARFEN tanıtım videosu (1 dk 25 sn, sesli)](docs/img/video-kapak.png)](docs/video/HEZARFEN-tanitim.mp4)
+[![HEZARFEN tanıtım videosu (1 dk 25 sn, sesli)](docs/img/video-kapak.png)](https://colban.github.io/hezarfen/)
 
-*Görsele tıklayıp videoyu izleyin. Videodaki bütün görüntüler yapay örnek görüntülerdir.*
+*Görsele tıklayınca video tarayıcıda açılır ([doğrudan indir](https://github.com/colban/hezarfen/raw/main/docs/video/HEZARFEN-tanitim.mp4)). Videodaki bütün görüntüler yapay örnek görüntülerdir.*
 
 ## HEZARFEN nedir?
 
