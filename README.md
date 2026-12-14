@@ -65,13 +65,31 @@ Tasarım ekranında 40'a yakın görüntü işleme aracı vardır: eşik, morfol
 
 *Ekran görüntülerindeki bütün görüntüler yapay örnek görüntülerdir.*
 
+## Hangi kameralar bağlanabilir?
+
+| Kamera türü | Nasıl bağlanır | Tasarım ve deneme | Üretim (NÖBET) | Not |
+| --- | --- | --- | --- | --- |
+| **Basler GigE Vision** endüstriyel kamera | Ethernet (GigE), Basler pylon sürücüsüyle | ✅ | ✅ | Üretimde bu sürümde desteklenen kamera budur. Donanım tetiği (FrameStart) ve tetik sayacı kullanılır. Basler'in pylon çalışma zamanı, Basler'in lisans koşullarıyla kurulumda ayrıca indirilir. |
+| **Hikrobot** endüstriyel kamera (GigE / USB3) | Hikrobot MVS sürücüsüyle | ✅ | — | MVS sürücüsünün bilgisayarda kurulu olması gerekir. |
+| **USB kamera (UVC)**: web kamerası, USB mikroskop vb. | Bilgisayara USB ile takılı, ör. `/dev/video0` | ✅ | — | **Kameraları bul** düğmesi listeler. |
+| **IP / ağ kamerası (RTSP)**: güvenlik kameraları, çoğu IP kamera | Ağ üzerinden `rtsp://` adresiyle | ✅ | — | Otomatik aranmaz; kameranın RTSP adresini elle yazarsınız. Kullanıcı adı ve parola projeye kaydedilmez. |
+| **Kayıtlı video dosyası** | Dosya seçerek (ör. MJPEG kodlu AVI) | ✅ | Kuru çalışma | Kamera olmadan deneme ve eğitim içindir. Her şablon kendi örnek videosuyla gelir. |
+
+✅ = destekleniyor, — = bu sürümde yok.
+
+**Kamera bulma:** Uygulamada **Ayarlar → Kameralar → Kameraları bul** düğmesi aynı ağdaki GigE kameraları (Basler, Hikrobot) ve bilgisayara takılı USB kameraları listeler. Listede olmayan USB kamerayı aygıt yoluyla, IP kamerayı RTSP adresiyle elle eklersiniz.
+
+**Hazırlanıyor:** Optris termal kameralar ve Hikvision kameraların kendi arayüzü (ISAPI) için geliştirme sürüyor. Sahaya hazır olunca bu tabloya eklenecek.
+
+Kameranızın uygun olup olmadığını bilmiyorsanız modelini [destek@colban.com.tr](mailto:destek@colban.com.tr) adresine yazın.
+
 ## Bu sürümde desteklenenler
 
 | Konu | Destek |
 | --- | --- |
 | Üretimde (NÖBET) kamera | Basler GigE |
 | Üretimde (NÖBET) PLC | Mitsubishi FX5U, SLMP 3E (ikili) |
-| Tasarım ve denemede kaynak | Kayıtlı video, Basler kamera, USB kamera, RTSP kamera |
+| Tasarım ve denemede kaynak | Kayıtlı video, Basler, Hikrobot, USB (UVC) ve RTSP kameralar (ayrıntı: [Hangi kameralar bağlanabilir?](#hangi-kameralar-bağlanabilir)) |
 | Üretimdeki denetim zinciri | Gri tonlama → eşik → kontur sayımı → karar kuralı → OK/NG |
 | Kullanıcı rolleri | Yönetici, geliştirici, operatör |
 | İşletim sistemi | Ubuntu 22.04/24.04 ya da Windows 11 + WSL2 (Ubuntu) |

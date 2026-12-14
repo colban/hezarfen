@@ -28,7 +28,7 @@ Adımları sırayla uygulayın. Kod kutularındaki komutları olduğu gibi kopya
 | Yetki | Bilgisayarda yönetici hakları (Ubuntu'da `sudo`) |
 | İnternet | Yalnız kurulum sırasında (Ubuntu, Docker ve paket indirmesi). Uygulama çalışırken internet istemez, ÇOLBAN'a veya başka bir sunucuya bağlanmaz. |
 | Süre | Toplam 45–90 dakika; çoğu indirme beklemesidir |
-| Kamera / PLC | İlk kurulum ve deneme için gerekmez; örnek videolar pakette gelir |
+| Kamera / PLC | İlk kurulum ve deneme için gerekmez; örnek videolar pakette gelir. Desteklenen kameralar: [README → Hangi kameralar bağlanabilir?](../README.md#hangi-kameralar-bağlanabilir) |
 
 > **İnternetsiz bilgisayar:** Paketi internete bağlı başka bir bilgisayarda indirip USB bellekle taşıyabilirsiniz (bkz. [4.3](#43-usb-bellekle-internetsiz-kurulum)). USB bellek **exFAT** veya **NTFS** biçimli olmalıdır; FAT32 4 GB'tan büyük dosyayı almaz.
 
