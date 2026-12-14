@@ -134,19 +134,18 @@ curl -fsSL https://raw.githubusercontent.com/colban/hezarfen/main/kaldir.sh | sh
 Hata mesajlarının anlamı ve çözümü için [docs/KURULUM.md](docs/KURULUM.md) dosyasına bakın.
 </details>
 
-## Lisans
+## Lisans: neyi ücretsiz kullanabilirim, ne zaman lisans gerekir?
 
-**HEZARFEN ticari bir yazılımdır.** Satın almadan önce **30 gün ücretsiz** deneyebilirsiniz. Deneme süresinden sonra kullanmaya devam etmek için ticari lisans gerekir.
+**1. Ücretsiz kullanın, lisans gerekmez.**
+Programı kurduğunuz anda kullanmaya başlarsınız. Proje oluşturabilir, denetimi tasarlayabilir, örnek videolarla ya da kendi kaydettiğiniz videolarla deneyebilirsiniz. Süre sınırı yoktur. Kapalı olan tek şey, sonucu PLC'ye yazan canlı üretim ekranıdır (NÖBET).
 
-**30 günlük ücretsiz deneme**
-- Deneme süresince canlı üretim (NÖBET) dahil bütün özellikler açıktır. Kameranızı ve PLC'nizi bağlayıp kendi hattınızda deneyebilirsiniz.
-- Deneme her bilgisayara yalnız bir kez verilir.
+**2. Kendi hattınızda 30 gün ücretsiz deneyin: deneme lisansı.**
+Kamerayı ve PLC'yi bağlayıp gerçek üretimde denemek isterseniz bizden deneme lisansı isteyin. 30 gün boyunca canlı üretim dahil her şey açılır. Deneme lisansı her bilgisayara yalnız bir kez verilir.
 
-**Ticari lisans**
-- Satın alınan lisans, programın kurulu olduğu tek bir bilgisayarda (istasyonda) geçerlidir. Birden fazla istasyon için her bilgisayara ayrı lisans gerekir.
-- Fiyat ve koşullar satış sözleşmesinde belirlenir.
+**3. Üretimde sürekli kullanın: ticari lisans.**
+Satın alınan lisans, programın kurulu olduğu tek bir bilgisayarda (istasyonda) canlı üretimi açar. Birden fazla istasyon için her bilgisayara ayrı lisans gerekir. Fiyat ve koşullar satış sözleşmesinde belirlenir.
 
-**Deneme ya da ticari lisans nasıl istenir?**
+**Lisans nasıl istenir?**
 1. Uygulamada **Yönetim → Lisans → Lisans isteğini indir** düğmesine basın. Küçük bir dosya iner. Bu dosya yalnız bilgisayarınızı tanıtır; parola, proje ya da görüntü içermez.
 2. Dosyayı destek@colban.com.tr adresine gönderin. Deneme mi, satın alma mı istediğinizi yazın.
 3. Size gönderdiğimiz lisans dosyasını aynı ekrandaki **Lisans yükle** düğmesiyle yükleyin.
