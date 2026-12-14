@@ -1,5 +1,7 @@
 # HEZARFEN — Ayrıntılı Kurulum Rehberi
 
+> Resimli PDF hâli: [HEZARFEN Kurulum ve İlk Kullanım Kılavuzu](HEZARFEN-Kurulum-Kilavuzu.pdf)
+
 Bu rehber, HEZARFEN görüntü denetim yazılımını sıfırdan bir bilgisayara kuracak teknik kişi içindir.
 Adımları sırayla uygulayın. Kod kutularındaki komutları olduğu gibi kopyalayıp yapıştırın ve Enter'a basın.
 
@@ -210,6 +212,23 @@ Ya da bu depodaki `kaldir.sh` ile: `sh kaldir.sh --klasor ~/hezarfen [seçenekle
 | Tarayıcıda sayfa açılmıyor | `docker ps` ile `hezarfen-demo`'yu arayın. Yoksa kurulumu yeniden çalıştırın. |
 | Port dolu | Başka bir numarayla kurun: `sh demo-kur.sh 8090`, sonra `http://127.0.0.1:8090`. |
 
+### Kurulum ve kaldırma betiği mesajları
+
+| Mesaj | Ne yapılır |
+| --- | --- |
+| `HATA: Docker bulunamadı. Docker Engine (Ubuntu) veya Docker Desktop + WSL2 (Windows) kurun.` | Docker'ı kurun; Windows'ta WSL2 içindeki Ubuntu'ya kurun. |
+| `HATA: Python 3 bulunamadı. Ubuntu ortamında python3 paketini kurup betiği yeniden çalıştırın.` | `sudo apt install python3` sonrası kurulumu yeniden çalıştırın. |
+| `HATA: WSL1 algılandı, WSL2 gerekli. ...` | PowerShell'de `wsl --set-version Ubuntu 2` çalıştırın, sonra kurulumu yeniden deneyin. |
+| `HATA: Yetersiz disk alanı: ...` | Yer açın veya `--klasor` ile başka diskteki bir klasörü seçin. |
+| `HATA: Parça indirilemedi: ...` / `HATA: İndirilen parça bozuk: ...` | İnternet bağlantısını kontrol edip aynı komutu yeniden çalıştırın; indirme kaldığı yerden sürer. |
+| `HATA: Birleştirilen paket doğrulanamadı: ...` | `.indirme` klasöründeki parçaları silip komutu yeniden çalıştırın. |
+| `HATA: Arşiv bozuk. Arşivi yeniden kopyalayıp tekrar açın.` | Paketi yeniden indirin/kopyalayın, `sha256sum -c` ile doğrulayın. |
+| `HATA: İmaj yüklenemedi. Docker disk alanını kontrol edin.` | Docker diskinde yer açın, `sh demo-kur.sh` komutunu yeniden çalıştırın. |
+| `HATA: Bilgisayar kimliği oluşturulamadı. ...` | Ubuntu'da `sudo` yetkisini, WSL2'de `powershell.exe` erişimini kontrol edip kurulumu yeniden çalıştırın. |
+| `HATA: Uygulama 3 dakikada açılmadı. docker logs ... çıktısını COLBAN yazılım ekibine gönderin.` | `docker logs hezarfen-demo` çıktısını destek ekibine gönderin. |
+| `HATA: Veri birimi silinemedi (...)` | Kapsayıcının durduğundan emin olun (`docker ps`), `sh demo-kaldir.sh --veri-sil` komutunu yeniden çalıştırın. |
+| `HATA: Bilgisayar kimliği dosyası silinemedi. ...` | Dosyayı `sudo rm -f host-identity.json` ile silip kaldırma betiğini yeniden çalıştırın. |
+
 ## 12. Sık sorulan sorular
 
 **Uygulama internete veri gönderiyor mu?** Hayır. Çalışırken hiçbir dış sunucuya bağlanmaz. Lisans isteği dosyası yalnız sizin elinizle gönderilir.
@@ -219,3 +238,8 @@ Ya da bu depodaki `kaldir.sh` ile: `sh kaldir.sh --klasor ~/hezarfen [seçenekle
 **Bilgisayarı değiştirirsem ne olur?** Lisans bilgisayara bağlıdır. Anakart, sistem diski veya ana ağ kartı değişirse yeni lisans isteği gerekir. Windows'ta Ubuntu'yu yeniden kurmak lisansı bozmaz.
 
 **Birden fazla istasyon kurabilir miyim?** Evet; her bilgisayara ayrı kurulum ve ayrı lisans gerekir.
+
+## İletişim
+
+- Web: [www.colban.com.tr](https://www.colban.com.tr)
+- Destek: [destek@colban.com.tr](mailto:destek@colban.com.tr)

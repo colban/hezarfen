@@ -1,107 +1,164 @@
-# HEZARFEN Kurulum Kılavuzu
+<p align="center">
+  <img src="docs/img/01-giris.png" alt="HEZARFEN giriş ekranı" width="720">
+</p>
 
-HEZARFEN, ÇOLBAN'ın makine görüsü ürünüdür: kameradan aldığı görüntülerle ürün kontrolü yapar ve PLC'ye OK/NG sinyalini yazar.
-Bu depo, HEZARFEN müşteri paketini indiren, doğrulayan ve kuran betikleri içerir. Kurulum Ubuntu'da (veya Windows 11 içinde WSL2 Ubuntu'da) yapılır.
+<h1 align="center">HEZARFEN</h1>
+<p align="center"><b>Görüntüden karara: kameradan gelen görüntüyle ürünü denetleyen, sonucu PLC'ye yazan makine görüsü yazılımı</b></p>
+<p align="center">
+  <a href="https://www.colban.com.tr">www.colban.com.tr</a> ·
+  <a href="docs/HEZARFEN-Kurulum-Kilavuzu.pdf">Kurulum kılavuzu (PDF)</a> ·
+  <a href="https://github.com/colban/hezarfen/releases/latest">Son sürümü indir</a> ·
+  <a href="mailto:destek@colban.com.tr">destek@colban.com.tr</a>
+</p>
 
-## Gereksinimler
+---
 
-- Ubuntu 22.04/24.04 **veya** Windows 11 + WSL2 içinde Ubuntu (WSL1 desteklenmez).
-- Docker: Ubuntu'da Docker Engine, Windows'ta Docker Desktop + WSL2. Docker çalışıyor olmalı.
-- En az 40 GB boş disk alanı.
-- NVIDIA ekran kartı zorunlu değildir ama önerilir.
-- İnternet yalnızca indirme adımında gereklidir; kurulumdan sonra çevrimdışı çalışabilir.
+## HEZARFEN nedir?
 
-## Kurulum (tek satır)
+HEZARFEN, üretim hattında **parça var mı, doğru mu, kusurlu mu** sorusunu kamerayla yanıtlayan bir görüntü denetim yazılımıdır. [ÇOLBAN Elektrik Otomasyon](https://www.colban.com.tr) tarafından geliştirilir.
+
+- **Kod yazmadan tasarım:** Denetimi, araçları sürükleyip birbirine bağlayarak kurarsınız: kaynak → görüntü işleme → karar.
+- **Güvenli deneme:** Tasarımı kayıtlı videoyla ya da kamerayla canlı denersiniz. Deneme sırasında makineye veya PLC'ye hiçbir sinyal gitmez.
+- **Üretim ekranı (NÖBET):** Onaylanan istasyon, PLC'den gelen tetikle görüntü alır ve OK/NG kararını PLC'ye yazar. Operatör yalnız sayaçları, son görüntüyü ve alarmları görür.
+- **Kendi bilgisayarınızda çalışır:** Kurulumdan sonra internet gerekmez. Görüntüleriniz ve projeleriniz bilgisayarınızdan çıkmaz; ÇOLBAN'a da bağlanmaz.
+
+## Ne işe yarar? Örnek denetimler
+
+Uygulama hazır şablonlarla gelir. Her şablon kendi örnek videosuyla açılır:
+
+| Şablon | Ne yapar |
+| --- | --- |
+| Parça var mı? | Bantta parça olup olmadığını denetler |
+| Leke ve çizik kontrolü | Açık renkli yüzeyde koyu leke veya çizik varsa NG verir |
+| Parça sayma | Kutudaki parça sayısı beklenenden farklıysa NG verir |
+| Renk uygunluğu | Parçanın doğru renkte olduğunu oranla doğrular |
+| Kenar arası ölçü | İki kenar arasındaki mesafeyi ölçer |
+| QR kod okuma | Etikette okunabilir QR kod yoksa NG verir |
+| Konum kontrolü | Parça beklenen bölgede değilse NG verir |
+| ONNX sınıflandırma | Kendi yapay zekâ modelinizin kararını OK/NG'ye bağlar |
+
+Tasarım ekranında 40'a yakın görüntü işleme aracı vardır: eşik, morfoloji, kontur, renk aralığı, kenar kumpası, QR okuma, ONNX/TensorRT çıkarımı ve diğerleri.
+
+## Ekran görüntüleri
+
+**Şablondan proje oluşturma.** Hazır bir denetimle başlayın, sonra kendinize göre değiştirin.
+
+<img src="docs/img/03-sablondan-proje.png" alt="Şablondan oluştur penceresi" width="900">
+
+**Tasarım ve canlı deneme.** Akışı kurun, ayarları değiştirin, OK/NG sonucunu anında görün. Deneme PLC'ye yazmaz.
+
+<img src="docs/img/05-sonuc-ok-ng.png" alt="Tasarım ekranında canlı deneme ve OK/NG sonuçları" width="900">
+
+**Üretim ayarları.** Kamera, PLC bağlantısı ve karar kuralı tek pencerede istasyon projesine dönüşür.
+
+<img src="docs/img/06-uretim-ayarlari.png" alt="Üretim ayarları penceresi" width="900">
+
+**Üretim ekranı (NÖBET).** Operatörün gördüğü ekran: PLC onaylı OK/NG sayaçları, son denetim görüntüsü, istasyon, PLC, kamera ve lisans durumu.
+
+<img src="docs/img/08-nobet.png" alt="NÖBET üretim ekranı" width="900">
+
+*Ekran görüntülerindeki bütün görüntüler yapay örnek görüntülerdir.*
+
+## Bu sürümde desteklenenler
+
+| Konu | Destek |
+| --- | --- |
+| Üretimde (NÖBET) kamera | Basler GigE |
+| Üretimde (NÖBET) PLC | Mitsubishi FX5U, SLMP 3E (ikili) |
+| Tasarım ve denemede kaynak | Kayıtlı video, Basler kamera, USB kamera, RTSP kamera |
+| Üretimdeki denetim zinciri | Gri tonlama → eşik → kontur sayımı → karar kuralı → OK/NG |
+| Kullanıcı rolleri | Yönetici, geliştirici, operatör |
+| İşletim sistemi | Ubuntu 22.04/24.04 ya da Windows 11 + WSL2 (Ubuntu) |
+
+Tasarım ekranında kurulan diğer araçlar (ONNX, TensorRT ve OpenCV araçları dahil) bu sürümde tasarım ve denemede çalışır; üretim ekranına aktarılmaz.
+
+## Kurulum
+
+Ayrıntılı, resimli anlatım: **[Kurulum ve İlk Kullanım Kılavuzu (PDF)](docs/HEZARFEN-Kurulum-Kilavuzu.pdf)** · Metin hâli: [docs/KURULUM.md](docs/KURULUM.md)
+
+**Gerekenler:** Ubuntu ya da Windows 11 + WSL2, Docker, en az 45 GB boş disk. NVIDIA ekran kartı önerilir ama zorunlu değildir.
+
+Ubuntu penceresinde tek satır:
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/colban/hezarfen/main/kur.sh | sh
 ```
 
-Seçenekler:
-
-```sh
-sh kur.sh --surum v1.0.0-abcd1234 --port 9090 --klasor ~/hezarfen
-```
-
-| Seçenek | Açıklama |
-| --- | --- |
-| `--surum TAG` | Belirli sürümü kurar (örn. `v1.0.0-abcd1234`). Verilmezse en son sürüm kurulur. |
-| `--port PORT` | Uygulama portu (1-65535, varsayılan 8080). |
-| `--klasor DIR` | Kurulum klasörü (varsayılan `~/hezarfen`). |
-
-Kurulum betiği paketi `--klasor` altındaki `.indirme` klasörüne indirir, parçaları doğrular, birleştirir, arşivi açar ve `sh demo-kur.sh PORT` komutunu çalıştırır. Aynı klasörde yeniden çalıştırıldığında kaldığı yerden devam eder; paket zaten açılmışsa yalnız uygulamayı başlatır. Son satır şudur:
+Komut, paketi bu sayfanın [Releases](https://github.com/colban/hezarfen/releases) bölümünden indirir (yaklaşık 8,7 GB). Ardından her parçayı doğrular, birleştirip kurar. Bitince şu satır görünür:
 
 ```
 Hazır: tarayıcıda http://127.0.0.1:8080 adresini açın.
 ```
 
-## Manuel kurulum (sürüm sayfasından)
+Tarayıcıda bu adresi açın ve yönetici hesabınızı oluşturun. Varsayılan parola yoktur.
 
-Sürüm sayfasındaki dosyalar: `SURUM` (paketin adı), `PARTS.sha256`, `<paket>.sha256` ve `.part-aa`, `.part-ab`, ... parçaları.
+<details>
+<summary><b>Seçenekler, internetsiz kurulum ve kaldırma</b></summary>
+
+```sh
+# başka port ya da klasör
+curl -fsSL https://raw.githubusercontent.com/colban/hezarfen/main/kur.sh | sh -s -- --port 8090 --klasor ~/hezarfen
+```
+
+| Seçenek | Açıklama |
+| --- | --- |
+| `--surum TAG` | Belirli sürümü kurar (örn. `v1.0.0-f668003a`). Verilmezse en son sürüm kurulur. |
+| `--port PORT` | Uygulama portu (varsayılan 8080). |
+| `--klasor DIR` | Kurulum klasörü (varsayılan `~/hezarfen`). |
+
+İndirme yarıda kesilirse aynı komutu yeniden çalıştırın; kaldığı yerden sürer.
+
+**İnternetsiz bilgisayar:** Releases sayfasındaki bütün dosyaları başka bir bilgisayarda indirip USB bellekle taşıyın, sonra:
 
 ```sh
 sha256sum -c PARTS.sha256
 cat hezarfen-musteri-*.part-* > hezarfen-musteri-<tarih>-<kod>.tar.gz
 sha256sum -c hezarfen-musteri-<tarih>-<kod>.tar.gz.sha256
 tar -xzf hezarfen-musteri-<tarih>-<kod>.tar.gz
-cd hezarfen-musteri-<tarih>-<kod>
-sh demo-kur.sh 8080
+cd hezarfen-musteri-<tarih>-<kod> && sh demo-kur.sh 8080
 ```
 
-## İlk giriş ve lisans isteği
-
-1. Tarayıcıda `http://127.0.0.1:8080` adresini açın, yönetici hesabını oluşturun (varsayılan parola yoktur) ve giriş yapın.
-2. **Yönetim** → **Lisans** bölümünde **Lisans isteğini indir** düğmesiyle istasyonun parmak izini içeren dosyayı indirin (parmak izi ekranda da görünür; **Parmak izini kopyala** da kullanılabilir).
-3. Bu dosyayı COLBAN'a gönderin; gelen imzalı `.json` lisans dosyasını yine **Yönetim** → **Lisans** altındaki **Lisans yükle** alanından yükleyin.
-4. Parola, özel anahtar veya müşteri görüntüsü göndermeyin. Lisanssız kurulumda üretim (NÖBET) açılmaz.
-5. Ayrıntılar paket içindeki `04-lisans.md` dosyasındadır (lisans saati kurtarma, ek süre ve mesaj anlamları orada anlatılır).
-
-## Kaldırma
+**Kaldırma:**
 
 ```sh
-sh kaldir.sh [--klasor ~/hezarfen] [--veri-sil] [--imaj] [--kimlik-koru]
-```
-
-Boru ile de çalışır:
-
-```sh
-curl -fsSL https://raw.githubusercontent.com/colban/hezarfen/main/kaldir.sh | sh -s -- --veri-sil
+curl -fsSL https://raw.githubusercontent.com/colban/hezarfen/main/kaldir.sh | sh -s -- [--imaj] [--veri-sil] [--kimlik-koru]
 ```
 
 | Seçenek | Ne yapar |
 | --- | --- |
-| (seçeneksiz) | Kapsayıcıyı kaldırır; veri birimi ve imajlar saklanır. |
-| `--veri-sil` | Veri birimini de siler. **UYARI: Bu işlem projeleri, kullanıcıları ve lisansı kalıcı olarak siler. Önce veri yedeği alın.** |
-| `--imaj` | Uygulama imajlarını da siler. |
-| `--kimlik-koru` | Bilgisayar kimliği dosyasını silmez; yeniden kurulumda aynı lisans bağlama korunur. |
+| (seçeneksiz) | Uygulamayı kaldırır; veriler ve imaj saklanır. |
+| `--imaj` | Uygulama imajını da siler. |
+| `--veri-sil` | **Projeleri, kullanıcıları ve lisansı kalıcı olarak siler.** Önce yedek alın. |
+| `--kimlik-koru` | Bilgisayar kimliği dosyasını saklar; yeniden kurulumda aynı lisans geçerli kalır. |
 
-## Sorun giderme
+Hata mesajlarının anlamı ve çözümü için [docs/KURULUM.md](docs/KURULUM.md) dosyasına bakın.
+</details>
 
-| Mesaj | Ne yapılır |
-| --- | --- |
-| `HATA: Docker bulunamadı. Docker Engine (Ubuntu) veya Docker Desktop + WSL2 (Windows) kurun.` | Docker'ı kurun; Windows'ta WSL2 içindeki Ubuntu'ya kurun. |
-| `HATA: Python 3 bulunamadı. Ubuntu ortamında python3 paketini kurup betiği yeniden çalıştırın.` | `sudo apt install python3` sonrası kurulumu yeniden çalıştırın. |
-| `HATA: WSL1 algılandı, WSL2 gerekli. ...` | PowerShell'de `wsl --set-version Ubuntu 2` çalıştırın, sonra kurulumu yeniden deneyin. |
-| `HATA: Yetersiz disk alanı: ...` | Yer açın veya `--klasor` ile başka diskteki bir klasörü seçin. |
-| `HATA: Parça indirilemedi: ...` / `HATA: İndirilen parça bozuk: ...` | İnternet bağlantısını kontrol edip aynı komutu yeniden çalıştırın; indirme kaldığı yerden sürer. |
-| `HATA: Birleştirilen paket doğrulanamadı: ...` | `.indirme` klasöründeki parçaları silip komutu yeniden çalıştırın. |
-| `HATA: Arşiv bozuk. Arşivi yeniden kopyalayıp tekrar açın.` | Paketi yeniden indirin/kopyalayın, `sha256sum -c` ile doğrulayın. |
-| `HATA: İmaj yüklenemedi. Docker disk alanını kontrol edin.` | Docker diskinde yer açın, `sh demo-kur.sh` komutunu yeniden çalıştırın. |
-| `HATA: Bilgisayar kimliği oluşturulamadı. ...` | Ubuntu'da `sudo` yetkisini, WSL2'de `powershell.exe` erişimini kontrol edip kurulumu yeniden çalıştırın. |
-| `HATA: Uygulama 3 dakikada açılmadı. docker logs ... çıktısını COLBAN yazılım ekibine gönderin.` | `docker logs hezarfen-demo` çıktısını destek ekibine gönderin. |
-| `HATA: Veri birimi silinemedi (...)` | Kapsayıcının durduğundan emin olun (`docker ps`), `sh demo-kaldir.sh --veri-sil` komutunu yeniden çalıştırın. |
-| `HATA: Bilgisayar kimliği dosyası silinemedi. ...` | Dosyayı `sudo rm -f host-identity.json` ile silip kaldırma betiğini yeniden çalıştırın. |
+## Lisans
 
-Ekrandaki diğer mesajların tam listesi paket içindeki `05-sorun-giderme.md` dosyasındadır.
+| Kullanım | Ne yapabilirsiniz | Süre |
+| --- | --- | --- |
+| Lisanssız | Tasarım, proje oluşturma, kayıtlı videoyla deneme | Süresiz, ücretsiz |
+| Deneme lisansı | Canlı üretim (NÖBET) dahil tüm özellikler | 30 gün, her bilgisayara bir kez, ücretsiz |
+| Ticari lisans | Tek istasyonda canlı üretim | Satış sözleşmesine göre |
 
-## Yayın (yalnız ÇOLBAN personeli)
+Lisans istemek için uygulamada **Yönetim → Lisans → Lisans isteğini indir** düğmesine basın ve dosyayı destek@colban.com.tr adresine gönderin. Ayrıntılar: [docs/LISANS.md](docs/LISANS.md) · [LICENSE-NOTICE.md](LICENSE-NOTICE.md)
+
+Bu depo yalnız kurulum betiklerini ve belgeleri içerir. HEZARFEN yazılımı ÇOLBAN'ın tescilli ürünüdür; kaynak kodu dağıtılmaz.
+
+## İletişim
+
+- Web: [www.colban.com.tr](https://www.colban.com.tr)
+- Destek: [destek@colban.com.tr](mailto:destek@colban.com.tr)
+
+Destek isterken parola, lisans dosyası ya da müşteri görüntüsü göndermeyin.
+
+<details>
+<summary>Yayın (yalnız ÇOLBAN personeli)</summary>
 
 ```sh
 bash scripts/yayinla.sh hezarfen-musteri-<tarih>-<kod>.tar.gz v1.0.0-<kod>
 ```
 
-Betik paketi doğrular, `part-aa`, `part-ab`, ... parçalarına ayırır, `PARTS.sha256` ile `SURUM` dosyalarını yazar ve `gh release create ...` komutunu **yazdırır** (kendisi çalıştırmaz).
-
-## Destek
-
-destek@colban.com.tr
+Betik paketi doğrular, parçalara ayırır, `PARTS.sha256` ve `SURUM` dosyalarını yazar ve `gh release create ...` komutunu yazdırır (kendisi çalıştırmaz).
+</details>
