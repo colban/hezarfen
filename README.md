@@ -134,15 +134,23 @@ curl -fsSL https://raw.githubusercontent.com/colban/hezarfen/main/kaldir.sh | sh
 Hata mesajlarının anlamı ve çözümü için [docs/KURULUM.md](docs/KURULUM.md) dosyasına bakın.
 </details>
 
-## Lisans
+## Lisans: neyi ücretsiz kullanabilirim, ne zaman lisans gerekir?
 
-| Kullanım | Ne yapabilirsiniz | Süre |
-| --- | --- | --- |
-| Lisanssız | Tasarım, proje oluşturma, kayıtlı videoyla deneme | Süresiz, ücretsiz |
-| Deneme lisansı | Canlı üretim (NÖBET) dahil tüm özellikler | 30 gün, her bilgisayara bir kez, ücretsiz |
-| Ticari lisans | Tek istasyonda canlı üretim | Satış sözleşmesine göre |
+**1. Ücretsiz kullanın, lisans gerekmez.**
+Programı kurduğunuz anda kullanmaya başlarsınız. Proje oluşturabilir, denetimi tasarlayabilir, örnek videolarla ya da kendi kaydettiğiniz videolarla deneyebilirsiniz. Süre sınırı yoktur. Kapalı olan tek şey, sonucu PLC'ye yazan canlı üretim ekranıdır (NÖBET).
 
-Lisans istemek için uygulamada **Yönetim → Lisans → Lisans isteğini indir** düğmesine basın ve dosyayı destek@colban.com.tr adresine gönderin. Ayrıntılar: [docs/LISANS.md](docs/LISANS.md) · [LICENSE-NOTICE.md](LICENSE-NOTICE.md)
+**2. Kendi hattınızda 30 gün ücretsiz deneyin: deneme lisansı.**
+Kamerayı ve PLC'yi bağlayıp gerçek üretimde denemek isterseniz bizden deneme lisansı isteyin. 30 gün boyunca canlı üretim dahil her şey açılır. Deneme lisansı her bilgisayara yalnız bir kez verilir.
+
+**3. Üretimde sürekli kullanın: ticari lisans.**
+Satın alınan lisans, programın kurulu olduğu tek bir bilgisayarda (istasyonda) canlı üretimi açar. Birden fazla istasyon için her bilgisayara ayrı lisans gerekir. Fiyat ve koşullar satış sözleşmesinde belirlenir.
+
+**Lisans nasıl istenir?**
+1. Uygulamada **Yönetim → Lisans → Lisans isteğini indir** düğmesine basın. Küçük bir dosya iner. Bu dosya yalnız bilgisayarınızı tanıtır; parola, proje ya da görüntü içermez.
+2. Dosyayı destek@colban.com.tr adresine gönderin. Deneme mi, satın alma mı istediğinizi yazın.
+3. Size gönderdiğimiz lisans dosyasını aynı ekrandaki **Lisans yükle** düğmesiyle yükleyin.
+
+Ayrıntılar: [docs/LISANS.md](docs/LISANS.md) · [LICENSE-NOTICE.md](LICENSE-NOTICE.md)
 
 Bu depo yalnız kurulum betiklerini ve belgeleri içerir. HEZARFEN yazılımı ÇOLBAN'ın tescilli ürünüdür; kaynak kodu dağıtılmaz.
 

@@ -11,11 +11,14 @@ Bu belge HEZARFEN'in nasıl lisanslandığını, lisanssız neyin kullanılabild
 
 ## 2. Kullanım türleri
 
-| Tür | Ne yapabilirsiniz | Süre | Ücret |
-|---|---|---|---|
-| **Lisanssız** | Tasarım ekranı, proje oluşturma, kayıtlı video ile deneme | Süresiz | Ücretsiz |
-| **Deneme lisansı** | Tam özellikler, canlı üretim (NÖBET) dahil | 30 gün; **her bilgisayara bir kez** | Ücretsiz |
-| **Ticari lisans** | Tam özellikler, tek istasyonda canlı üretim | Süresiz | Satış sözleşmesine göre |
+**1. Ücretsiz kullanın, lisans gerekmez.**
+Programı kurduğunuz anda kullanmaya başlarsınız. Proje oluşturabilir, denetimi tasarlayabilir, örnek videolarla ya da kendi kaydettiğiniz videolarla deneyebilirsiniz. Süre sınırı yoktur. Kapalı olan tek şey, sonucu PLC'ye yazan canlı üretim ekranıdır (NÖBET).
+
+**2. Kendi hattınızda 30 gün ücretsiz deneyin: deneme lisansı.**
+Kamerayı ve PLC'yi bağlayıp gerçek üretimde denemek isterseniz bizden deneme lisansı isteyin. 30 gün boyunca canlı üretim dahil her şey açılır. Deneme lisansı her bilgisayara yalnız bir kez verilir.
+
+**3. Üretimde sürekli kullanın: ticari lisans.**
+Satın alınan lisans, programın kurulu olduğu tek bir bilgisayarda (istasyonda) canlı üretimi açar. Birden fazla istasyon için her bilgisayara ayrı lisans gerekir. Fiyat ve koşullar satış sözleşmesinde belirlenir.
 
 Lisanssız kullanımda **PLC'ye sinyal gönderilmez** ve canlı üretim ekranı (NÖBET) açılmaz.
 
