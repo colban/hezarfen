@@ -43,7 +43,7 @@ Uygulama hazır şablonlarla gelir. Her şablon kendi örnek videosuyla açılı
 | Konum kontrolü | Parça beklenen bölgede değilse NG verir |
 | ONNX sınıflandırma | Kendi yapay zekâ modelinizin kararını OK/NG'ye bağlar |
 
-Tasarım ekranında 40'a yakın görüntü işleme aracı vardır: eşik, morfoloji, kontur, renk aralığı, kenar kumpası, QR okuma, ONNX/TensorRT çıkarımı ve diğerleri.
+Tasarım ekranında 70 araç vardır. 36 görüntü işleme, 19 bulma ve ölçme, 6 mantık, 5 çıkış, 2 kaynak ve 2 yapay zekâ aracı bulunur. Örnek araçlar: eşik, morfoloji, kontur, renk aralığı, kenar kumpası, QR okuma, ONNX/TensorRT çıkarımı ve diğerleri.
 
 ## Ekran görüntüleri
 
@@ -110,14 +110,29 @@ HEZARFEN, **Model Context Protocol (MCP)** ile **Claude Code** ve **OpenAI Codex
 - Ajan raporları açamaz. Ajanın yaptığı her değişiklik denetim kaydına ajanın etiketiyle yazılır.
 - Anahtar istemci bilgisayarında yerel sır dosyasında durur; sohbete, komut satırına veya proje dosyasına yazılmaz.
 
-**Bağlantı:** Ajan paketi Linux x86_64 ve Windows x64 için hazırdır. Kurulumdan sonra tek komutla Claude Code'a ya da Codex'e eklenir:
+**Bağlantı:** Yönetim → Ajan anahtarları ekranındaki bilgileri kullanın:
 
-```sh
-hezarfen-mcp install --claude --target http://127.0.0.1:8080
-hezarfen-mcp install --codex  --target http://127.0.0.1:8080
+```text
+Claude Code:
+claude mcp add --transport stdio --scope user vision_local -- /opt/hezarfen/bin/hezarfen-mcp serve --secret-file /home/USER/.config/vision-agent/token
+
+Codex (~/.codex/config.toml):
+[mcp_servers.vision_local]
+command = "/opt/hezarfen/bin/hezarfen-mcp"
+args = ["serve", "--secret-file", "/home/USER/.config/vision-agent/token"]
 ```
 
+USER yerine kendi kullanıcı adınızı yazın; anahtar dosyasını Ajan anahtarları ekranında oluşturduğunuz anahtarla doldurun.
+
 Ajan paketi için [destek@colban.com.tr](mailto:destek@colban.com.tr) adresine yazın.
+
+## Tasarımda PLC bağlantıları
+
+Tasarımda PLC bağlantıları penceresi Modbus TCP ve OPC UA bağlantılarını destekler. Yerleşik simülatörleri **Simülatörleri başlat** düğmesiyle açabilirsiniz. PLC Tetik, PLC Oku, PLC Yaz ve PLC Sayı Yaz araçları bulunur. Tasarımda PLC'ye yazma kapalıdır. Yazma yalnız üretimde (NÖBET) yapılır.
+
+## Raporlar
+
+Raporlar penceresi üretim kaydından (NÖBET) HTML rapor ve istatistik hazırlar. Tarih aralığını girin. Deneme kurulumunda çıkış izni kapalıdır. Bu nedenle rapor hazırlanamaz; pencere bunu bildirir. Saatleri UTC olarak girin. İstanbul UTC+3'tür.
 
 ## Bu sürümde desteklenenler
 

@@ -217,6 +217,7 @@ Ya da bu depodaki `kaldir.sh` ile: `sh kaldir.sh --klasor ~/hezarfen [seçenekle
 | Mesaj | Ne yapılır |
 | --- | --- |
 | `HATA: Docker bulunamadı. Docker Engine (Ubuntu) veya Docker Desktop + WSL2 (Windows) kurun.` | Docker'ı kurun; Windows'ta WSL2 içindeki Ubuntu'ya kurun. |
+| Docker Desktop kullanılıyor; uygulama Windows tarayıcısında `http://127.0.0.1:8080` adresinden açılmıyor | Docker Desktop'ta Ayarlar → Kaynaklar → Ağ altında "Enable host networking" seçeneğini açıp Docker Desktop'ı yeniden başlatın. Windows 11 + Docker Desktop 4.x (WSL2) bu ayarla çalışır. |
 | `HATA: Python 3 bulunamadı. Ubuntu ortamında python3 paketini kurup betiği yeniden çalıştırın.` | `sudo apt install python3` sonrası kurulumu yeniden çalıştırın. |
 | `HATA: WSL1 algılandı, WSL2 gerekli. ...` | PowerShell'de `wsl --set-version Ubuntu 2` çalıştırın, sonra kurulumu yeniden deneyin. |
 | `HATA: Yetersiz disk alanı: ...` | Yer açın veya `--klasor` ile başka diskteki bir klasörü seçin. |
