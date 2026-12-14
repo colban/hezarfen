@@ -74,14 +74,50 @@ Tasarım ekranında 40'a yakın görüntü işleme aracı vardır: eşik, morfol
 | **USB kamera (UVC)**: web kamerası, USB mikroskop vb. | Bilgisayara USB ile takılı, ör. `/dev/video0` | ✅ | — | **Kameraları bul** düğmesi listeler. |
 | **IP / ağ kamerası (RTSP)**: güvenlik kameraları, çoğu IP kamera | Ağ üzerinden `rtsp://` adresiyle | ✅ | — | Otomatik aranmaz; kameranın RTSP adresini elle yazarsınız. Kullanıcı adı ve parola projeye kaydedilmez. |
 | **Kayıtlı video dosyası** | Dosya seçerek (ör. MJPEG kodlu AVI) | ✅ | Kuru çalışma | Kamera olmadan deneme ve eğitim içindir. Her şablon kendi örnek videosuyla gelir. |
+| **Termal kamera (Optris PI / Xi serisi)** | USB / Ethernet, Optris irDirectSDK sürücüsüyle | 🔜 | 🔜 | Her pikselin sıcaklığını °C olarak okur. Sıcaklık eşiğiyle OK/NG kararı verir: sızdırmazlık, kaynak/yapıştırma, ısıl işlem, sıcak nokta ve aşırı ısınma denetimi için. Geliştirme sürüyor. |
+| **Diğer GigE Vision / USB3 Vision kameralar** (FLIR, Allied Vision, Daheng, IDS vb.) | Ethernet / USB3, standart GenICam üzerinden | 🔜 | 🔜 | Marka bağımsız genel sürücü geliştiriliyor. |
 
-✅ = destekleniyor, — = bu sürümde yok.
+✅ = destekleniyor, 🔜 = geliştiriliyor, — = bu sürümde yok.
 
 **Kamera bulma:** Uygulamada **Ayarlar → Kameralar → Kameraları bul** düğmesi aynı ağdaki GigE kameraları (Basler, Hikrobot) ve bilgisayara takılı USB kameraları listeler. Listede olmayan USB kamerayı aygıt yoluyla, IP kamerayı RTSP adresiyle elle eklersiniz.
 
-**Hazırlanıyor:** Optris termal kameralar ve Hikvision kameraların kendi arayüzü (ISAPI) için geliştirme sürüyor. Sahaya hazır olunca bu tabloya eklenecek.
+**Yol haritası:** Bütün kamera türlerinin üretimde (NÖBET) de kullanılabilmesi üzerinde çalışılıyor. Donanım tetiği olan endüstriyel kameralar tetikle, USB ve IP kameralar PLC tetiği geldiğinde alınan en güncel kareyle çalışacak. Her yeni destek bu tabloya işlenir.
+
+**GigE Vision hakkında:** GigE Vision bir endüstri standardıdır. **Kameraları bul** düğmesi standart keşif protokolüyle (GVCP) ağdaki bütün GigE Vision kameraları görür. Görüntü alma bugün Basler ve Hikrobot sürücüleriyle yapılıyor, marka bağımsız genel sürücü yolda.
 
 Kameranızın uygun olup olmadığını bilmiyorsanız modelini [destek@colban.com.tr](mailto:destek@colban.com.tr) adresine yazın.
+
+## Yapay zekâ ajanıyla kullanım (MCP)
+
+HEZARFEN, **Model Context Protocol (MCP)** ile **Claude Code** ve **OpenAI Codex** gibi yapay zekâ ajanlarına bağlanır. Ajana sohbetle iş verirsiniz, ajan uygulamanın kendi araçlarını kullanır. Örnek istek:
+
+> varlik şablonundan 'Hat 1 varlık' adlı proje oluştur, dene, sonuçları özetle
+
+**Ajanın kullanabildiği araçlar**
+
+| Grup | Araçlar | Ne yapar |
+| --- | --- | --- |
+| Katalog | `node_catalog`, `node_example`, `template_list` | Görüntü işleme araçlarını, örneklerini ve hazır şablonları listeler |
+| Proje | `project_list`, `project_get`, `project_create`, `project_validate`, `project_save`, `template_create` | Proje oluşturur, akışı doğrular ve kaydeder |
+| Kaynak | `source_list`, `source_bind` | Kamerayı veya videoyu projeye bağlar |
+| Tasarım denemesi | `trial_start`, `trial_status`, `trial_results`, `trial_stop`, `preview_frame` | Projeyi dener, OK/NG sonuçlarını ve önizleme karesini okur |
+| Üretim | `station_preflight`, `station_setup`, `station_status`, `live_results`, `production_handover`, `station_stop` | İstasyonu ayarlar, üretime alır, durumu okur, durdurur |
+
+**Güvenlik**
+- Ajan yalnız yöneticinin **Yönetim → Ajan anahtarları** bölümünde oluşturduğu anahtarla bağlanır. Anahtar 1–30 gün geçerlidir ve istendiği an iptal edilebilir.
+- Her anahtarın izinleri ayrı seçilir: okuma, proje düzenleme, deneme, üretim durumu, durdurma, önizleme, üretime alma.
+- **Üretime alma varsayılan olarak kapalıdır.** Yönetici hem **Ajan üretime alabilir** anahtarını açmalı hem de ajan anahtarına bu izni vermelidir.
+- Ajan raporları açamaz. Ajanın yaptığı her değişiklik denetim kaydına ajanın etiketiyle yazılır.
+- Anahtar istemci bilgisayarında yerel sır dosyasında durur; sohbete, komut satırına veya proje dosyasına yazılmaz.
+
+**Bağlantı:** Ajan paketi Linux x86_64 ve Windows x64 için hazırdır. Kurulumdan sonra tek komutla Claude Code'a ya da Codex'e eklenir:
+
+```sh
+hezarfen-mcp install --claude --target http://127.0.0.1:8080
+hezarfen-mcp install --codex  --target http://127.0.0.1:8080
+```
+
+Ajan paketi için [destek@colban.com.tr](mailto:destek@colban.com.tr) adresine yazın.
 
 ## Bu sürümde desteklenenler
 
