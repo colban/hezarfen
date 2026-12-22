@@ -1,0 +1,274 @@
+<!doctype html>
+<!-- HEZARFEN-Kurulum-Kilavuzu.pdf kaynağı. PDF: Chrome/Edge (Windows) --headless --no-pdf-header-footer --print-to-pdf=... -->
+<html lang="tr"><head><meta charset="utf-8"><title>HEZARFEN Kurulum ve İlk Kullanım Kılavuzu 1.1.0</title>
+<style>
+@page { size: A4; margin: 18mm 16mm 18mm 16mm; }
+* { box-sizing: border-box; }
+body { font-family: "Segoe UI", Arial, sans-serif; font-size: 10.5pt; color: #1d2a27; line-height: 1.45; }
+.cover { height: 250mm; display: flex; flex-direction: column; justify-content: center; page-break-after: always; }
+.cover img { width: 70mm; margin-bottom: 18mm; }
+.cover h1 { font-size: 30pt; color: #488878; margin: 0 0 4mm; }
+.cover .sub { font-size: 15pt; color: #34504a; margin-bottom: 30mm; }
+.cover .meta { font-size: 10pt; color: #5b6b67; border-top: 2px solid #488878; padding-top: 4mm; }
+h2 { color: #fff; background: #488878; padding: 2.5mm 4mm; font-size: 14pt; margin: 8mm 0 4mm; border-radius: 2mm; page-break-after: avoid; }
+h3 { color: #488878; font-size: 11.5pt; margin: 5mm 0 2mm; page-break-after: avoid; }
+ol.steps { counter-reset: s; list-style: none; padding-left: 0; }
+ol.steps > li { counter-increment: s; position: relative; padding-left: 10mm; margin-bottom: 3mm; page-break-inside: avoid; }
+ol.steps > li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 6.5mm; height: 6.5mm; border-radius: 50%; background: #488878; color: #fff; font-weight: 700; font-size: 9.5pt; text-align: center; line-height: 6.5mm; }
+pre { background: #f1f5f4; border-left: 3px solid #488878; padding: 2.5mm 3.5mm; font-family: Consolas, monospace; font-size: 9.5pt; white-space: pre-wrap; margin: 2mm 0; page-break-inside: avoid; }
+code { font-family: Consolas, monospace; background: #f1f5f4; padding: 0 1mm; font-size: 9.5pt; }
+.note { background: #eef6f3; border: 1px solid #b9d6cd; border-radius: 2mm; padding: 3mm 4mm; margin: 3mm 0; page-break-inside: avoid; }
+.warn { background: #fff6e5; border: 1px solid #e8c77a; border-radius: 2mm; padding: 3mm 4mm; margin: 3mm 0; page-break-inside: avoid; }
+.ok { color: #2f7a4f; font-weight: 700; }
+table { border-collapse: collapse; width: 100%; margin: 2mm 0; font-size: 9.8pt; page-break-inside: avoid; }
+th, td { border: 1px solid #c9d6d2; padding: 2mm 2.5mm; text-align: left; vertical-align: top; }
+th { background: #dde9e5; }
+.shot { display: block; max-width: 100%; max-height: 95mm; margin: 3mm auto; border: 1px solid #c9d6d2; border-radius: 1.5mm; }
+.cap { text-align: center; font-size: 9pt; color: #5b6b67; margin-top: -1mm; }
+.toc li { margin: 1mm 0; }
+tr { page-break-inside: avoid; } table.long { page-break-inside: auto; }
+.pb { page-break-before: always; }
+.check { list-style: none; padding-left: 0; } .check li::before { content: "☐  "; color: #488878; font-weight: 700; }
+</style></head><body>
+
+<section class="cover">
+  <img src="img/colban-logo.png" alt="ÇOLBAN">
+  <h1>HEZARFEN</h1>
+  <div class="sub">Görüntü Denetim Yazılımı<br>Kurulum ve İlk Kullanım Kılavuzu</div>
+  <div class="meta">Sürüm 1.1.0 · Aralık 2026<br>ÇOLBAN · www.colban.com.tr</div>
+</section>
+
+<h2>İçindekiler</h2>
+<ol class="toc">
+<li>Başlamadan önce</li>
+<li>Ubuntu'yu kurma (Windows içinde)</li>
+<li>Docker'ı kurma</li>
+<li>Uygulamayı kurma (tek komut)</li>
+<li>Kamera ve ekran kartı</li>
+<li>İnternetsiz bilgisayara kurulum (isteğe bağlı)</li>
+<li>İlk açılış ve yönetici hesabı</li>
+<li>Örnek videoyla ilk deneme</li>
+<li>30 günlük deneme ve ticari lisans</li>
+<li>Günlük kullanım</li>
+<li>Yeni sürüme geçme</li>
+<li>Kaldırma</li>
+<li>Sorun giderme</li>
+<li>Kurulum kontrol listesi</li>
+</ol>
+<div class="note"><b>Bu kılavuz kimin için?</b> Kurulumu yapacak teknik kişi içindir. Her adımı sırayla uygulayın. Gri kutulardaki komutları olduğu gibi kopyalayıp yapıştırın ve <b>Enter</b> tuşuna basın.</div>
+<div class="warn"><b>1.0.0 kullanıyorsanız:</b> 1.1.0'da lisanssız kullanım koşulu değişti. Yükseltmeden önce 11. bölümü okuyun.</div>
+
+<h2 class="pb">1. Başlamadan önce</h2>
+<h3>Bilgisayarda olması gerekenler</h3>
+<table>
+<tr><th>Gereksinim</th><th>Açıklama</th></tr>
+<tr><td>İşletim sistemi</td><td>Windows 11, 64 bit (ya da doğrudan Ubuntu 24.04 kurulu bilgisayar)</td></tr>
+<tr><td>Boş disk alanı</td><td>En az <b>45 GB</b> (güncel paket boyutu Releases sayfasındadır; kurulum betiği işi biten indirme dosyalarını kendisi siler). Yükseltmede veri yedeği için ek yer gerekir.</td></tr>
+<tr><td>Yetki</td><td>Bilgisayarda yönetici (administrator) hakları</td></tr>
+<tr><td>İnternet</td><td>Kurulum sırasında (Ubuntu, Docker ve HEZARFEN paketi) ve 30 günlük deneme boyunca. Denemede bilgisayar günde en az bir kez <code>lisans.colban.com.tr</code> adresine HTTPS (TCP 443) ile ulaşmalıdır; güvenlik duvarında bu çıkışa izin verin. Geçerli ticari lisans yüklü bilgisayar internet istemez.</td></tr>
+<tr><td>Süre</td><td>Toplam yaklaşık 45–90 dakika (çoğu indirme beklemesi; internet hızına bağlıdır)</td></tr>
+<tr><td>Kamera / PLC</td><td>İlk kurulum ve deneme için gerekmez; örnek videolar pakette gelir. Kullanılabilen kameralar 5. bölümdedir.</td></tr>
+<tr><td>Ekran kartı</td><td>Gerekmez. Çalışan bir NVIDIA kartı varsa kurulum onu bağlar (5. bölüm).</td></tr>
+</table>
+<h3>Kurulum dosyaları nereden gelir?</h3>
+<p>HEZARFEN'in kurulum paketi ve betikleri ÇOLBAN'ın herkese açık sayfasında yayımlanır: <b>github.com/colban/hezarfen</b>. 4. bölümdeki tek komut paketi oradan kendisi indirir, doğrular ve kurar; elle dosya indirmeniz gerekmez.</p>
+<div class="warn"><b>Kurulacak bilgisayarın internet bağlantısı yoksa</b> paketi başka bir bilgisayarda indirip USB bellekle taşıyabilirsiniz (6. bölüm). Ubuntu ve Docker kurulumu için yine bir kez internet gerekir. 30 günlük deneme internetsiz açılmaz; böyle bir bilgisayar için ticari lisans gerekir (9. bölüm).</div>
+
+<h2>2. Ubuntu'yu kurma (Windows içinde)</h2>
+<p>Uygulama Ubuntu üzerinde çalışır. Windows 11'de Ubuntu, Windows'un içine "WSL" adlı yerleşik özellikle kurulur. Bilgisayarda zaten Ubuntu 24.04 kuruluysa bu bölümü atlayın.</p>
+<ol class="steps">
+<li><b>Başlat</b> menüsüne <b>PowerShell</b> yazın, sağ tıklayıp <b>Yönetici olarak çalıştır</b>'ı seçin.</li>
+<li>Şu komutu yazın:<pre>wsl --install -d Ubuntu-24.04</pre>İndirme ve kurulum birkaç dakika sürer.</li>
+<li>Bitince bilgisayarı <b>yeniden başlatın</b>.</li>
+<li>Yeniden açılışta <b>Ubuntu</b> penceresi kendiliğinden açılır. Açılmazsa Başlat menüsünden <b>Ubuntu 24.04</b>'ü açın.</li>
+<li>Sizden bir <b>kullanıcı adı</b> (küçük harf, boşluksuz, ör. <code>colban</code>) ve <b>parola</b> ister. Bunları belirleyip not edin; sonraki adımlarda <code>sudo</code> komutu bu parolayı sorar. (Parola yazılırken ekranda görünmez; bu normaldir.)</li>
+</ol>
+<div class="note">Bundan sonraki bütün komutlar bu <b>Ubuntu penceresine</b> yazılır, PowerShell'e değil. Ubuntu penceresinde yapıştırmak için sağ tık ya da <b>Ctrl+Shift+V</b> kullanın.</div>
+<div class="warn">“Sanallaştırma kapalı” (Virtualization) hatası görürseniz bilgisayarın BIOS/UEFI ayarlarından <b>Intel VT-x</b> ya da <b>AMD-V / SVM</b> seçeneğini açın ve 2. adımı tekrarlayın.</div>
+
+<h2>3. Docker'ı kurma</h2>
+<p>Docker, uygulamayı hazır paket hâlinde çalıştıran programdır. Ubuntu penceresinde sırayla:</p>
+<ol class="steps">
+<li>Docker'ı kurun (parola sorarsa 2. bölümde belirlediğiniz Ubuntu parolasını yazın):<pre>sudo apt update
+sudo apt install -y docker.io curl openssl python3
+sudo systemctl enable --now docker
+sudo usermod -aG docker $USER</pre></li>
+<li>Ubuntu penceresini <b>kapatıp yeniden açın</b> (son komutun geçerli olması için gerekir).</li>
+<li>Docker'ın çalıştığını denetleyin:<pre>docker version</pre>Çıktıda hem <b>Client</b> hem <b>Server</b> bölümü görünmelidir. “permission denied” görürseniz pencereyi kapatıp yeniden açmadığınız içindir.</li>
+</ol>
+
+<h2 class="pb">4. Uygulamayı kurma (tek komut)</h2>
+<ol class="steps">
+<li>Ubuntu penceresinde şu komutu yazın (tek satırdır):<pre>curl -fsSL https://raw.githubusercontent.com/colban/hezarfen/main/kur.sh | sh</pre></li>
+<li>Komut sırasıyla şunları yapar ve her adımı ekrana yazar: Docker'ı ve disk alanını denetler (indirme için en az 40 GB boş yer ister), paketi parça parça indirir, her parçanın özet kodunu doğrular, parçaları birleştirip yeniden doğrular, arşivi açar ve kurulumu başlatır.</li>
+<li>Kurulum paketin ÇOLBAN imzasını doğrular; imzasız ya da değiştirilmiş paketi kurmaz. Sonra bu bilgisayarın kimliğini okur (lisans bu kimliğe bağlanır); parolanız sorulmaz. Kimlik dosyası (<code>host-identity.json</code>) paket klasöründe saklanır; silmeyin.</li>
+<li>Son satır şöyle olmalıdır:<pre>Hazır: tarayıcıda http://127.0.0.1:8080 adresini açın.</pre></li>
+</ol>
+<div class="note"><b>İndirme yarıda kesilirse</b> aynı komutu yeniden çalıştırın; indirme kaldığı yerden sürer. Kurulum dosyaları <code>~/hezarfen</code> klasörüne, bunun içinde <code>hezarfen-musteri-&lt;tarih&gt;-&lt;kod&gt;</code> adlı <b>paket klasörüne</b> yazılır.</div>
+<div class="note"><b>Uygulama zaten kuruluysa</b> bu komut yükseltme yapmaz: kurulu sürümü yeniden başlatır (uygulama kısa süre kapanır) ve yeni sürüm varsa haber verir. Yükseltme 11. bölümdedir.</div>
+<div class="note"><b>8080 numarası başka bir programca kullanılıyorsa</b> başka bir kapı (port) numarası seçin:<pre>curl -fsSL https://raw.githubusercontent.com/colban/hezarfen/main/kur.sh \
+  | sh -s -- --port 8090</pre>Sonraki adımlarda <code>8080</code> yerine o sayıyı kullanın.</div>
+<div class="note">Uygulama varsayılan olarak yalnız bu bilgisayardan açılır. Aynı ağdaki başka bir bilgisayardan açılması gerekiyorsa paket klasöründe <code>sh demo-kur.sh --ag 8080</code> komutunu çalıştırın.</div>
+<div class="note"><code>HATA:</code> ile başlayan bir satır görürseniz satırda ne yapılacağı yazar. O adımı uygulayıp komutu yeniden çalıştırın. Ayrıca 13. bölüme bakın.</div>
+<h2 class="pb">5. Kamera ve ekran kartı</h2>
+<p>Kurulum betiği bilgisayardaki donanımı kendisi arar. Bulamadığı donanım kurulumu durdurmaz; her biri için <code>BİLGİ:</code> ile başlayan bir satır yazar.</p>
+<table>
+<tr><th style="width:24%">Donanım</th><th>1.1.0 paketinde</th></tr>
+<tr><td>Ağ kamerası (RTSP)</td><td>Tasarım ve denemede çalışır. Kurulumda bir işlem gerekmez; kamerayı uygulamadan eklersiniz.</td></tr>
+<tr><td>USB kamera (UVC)</td><td>Tasarım ve denemede çalışır. Kamerayı kurulumdan önce takın. Betik, Ubuntu'nun gördüğü kameraları bağlar; <code>ls /dev/video*</code> ile bakabilirsiniz. Windows'a takılan kamera, Windows içindeki Ubuntu'da kendiliğinden görünmez.</td></tr>
+<tr><td>NVIDIA ekran kartı</td><td>NVIDIA sürücüsü ve NVIDIA Container Toolkit çalışıyorsa bağlanır. Yoksa uygulama işlemciyle çalışır.</td></tr>
+<tr><td>Basler GigE kamera</td><td><b>Bu pakette kullanılamaz.</b> Basler dosyaları pakette yoktur. Paketteki doğrulama kaydı henüz tamamlanmadığı için betik, Basler'in sitesinden indirdiğiniz dosyaları da kabul etmez. “Pylon sabitleme kaydı eksik ya da geçersiz…” satırı bunu bildirir; kurulum sürer.</td></tr>
+<tr><td>Hikrobot kamera</td><td>Bu pakette kullanılamaz; sürücüsü pakette yoktur ve betik onu bağlamaz.</td></tr>
+</table>
+<div class="warn"><b>Üretim ekranı (NÖBET) yalnız Basler GigE kamerayla çalışır.</b> Bu yüzden 1.1.0 paketiyle, lisansınız olsa bile gerçek üretim başlatılamaz; tasarım ve deneme çalışır. Üretim hattı kurmadan, kamera ya da lisans almadan önce <b>destek@colban.com.tr</b> adresine yazın.</div>
+<div class="note"><b>Donanım değişirse</b> (kamera takma, çıkarma, ekran kartı sürücüsü kurma) 4. bölümdeki kurulum komutunu yeniden çalıştırın. Bağlı USB kamera takılı değilken bilgisayar yeniden başlarsa uygulama açılmayabilir; o zaman da aynı komutu çalıştırın.</div>
+
+<h2 class="pb">6. İnternetsiz bilgisayara kurulum (isteğe bağlı)</h2>
+<p>Kurulacak bilgisayar internete çıkamıyorsa paketi başka bir bilgisayarda indirin:</p>
+<ol class="steps">
+<li><b>github.com/colban/hezarfen</b> sayfasında sağdaki <b>Releases</b> bağlantısını açın ve son sürümdeki bütün dosyaları indirin: <code>.part-aa</code>, <code>.part-ab</code> … ile biten bütün parçalar, <code>PARTS.sha256</code>, <code>SURUM</code> ve <code>.tar.gz.sha256</code>.</li>
+<li>Dosyaları <b>exFAT</b> ya da <b>NTFS</b> biçimli bir USB belleğe kopyalayın (FAT32 biçimli bellek 4 GB'tan büyük dosyayı almaz; birleşmiş paket bundan büyüktür).</li>
+<li>Kurulacak bilgisayarda dosyaları Ubuntu içindeki bir klasöre kopyalayın (Windows'taki <code>E:</code> sürücüsü Ubuntu'da <code>/mnt/e</code> olarak görünür), sonra:<pre>mkdir -p ~/hezarfen &amp;&amp; cd ~/hezarfen
+cp /mnt/e/hezarfen-musteri-* /mnt/e/PARTS.sha256 /mnt/e/SURUM .
+sha256sum -c PARTS.sha256
+cat hezarfen-musteri-*.part-* &gt; hezarfen-musteri-&lt;tarih&gt;-&lt;kod&gt;.tar.gz
+sha256sum -c hezarfen-musteri-&lt;tarih&gt;-&lt;kod&gt;.tar.gz.sha256
+tar -xzf hezarfen-musteri-&lt;tarih&gt;-&lt;kod&gt;.tar.gz
+cd hezarfen-musteri-&lt;tarih&gt;-&lt;kod&gt;
+sh demo-kur.sh 8080</pre><code>&lt;tarih&gt;-&lt;kod&gt;</code> yerine indirdiğiniz dosyanın adındaki tarihi ve kodu yazın. Doğrulama satırlarının sonunda <span class="ok">OK</span> yazmalıdır.</li>
+</ol>
+<div class="note">Kurulum bitince yer açmak için parçaları ve <code>.tar.gz</code> dosyasını silebilirsiniz. İnternetsiz ilk açılış 7. bölümdedir.</div>
+
+<h2 class="pb">7. İlk açılış ve yönetici hesabı</h2>
+<ol class="steps">
+<li>Windows'ta bir tarayıcı (Chrome ya da Edge) açın ve adres çubuğuna yazın:<pre>http://127.0.0.1:8080</pre></li>
+<li>Tema seçimi gelirse <b>Açık tema</b> ya da <b>Koyu tema</b>'yı seçip <b>Bu temayla başla</b>'ya basın.</li>
+<li>İlk açılışta <b>yönetici hesabı</b> oluşturulur: bir kullanıcı adı ve <b>12–128 karakter</b> uzunluğunda bir parola yazın. Varsayılan parola yoktur.</li>
+<li><b>Giriş yap</b> ile oturum açın.</li>
+</ol>
+<img class="shot" src="img/01-giris.png" alt="Giriş ekranı"><div class="cap">Giriş ekranı</div>
+<div class="warn">Yönetici parolasını güvenli bir yerde saklayın. Parolayı ortak notlara, e-postaya ya da ekrana yapıştırılmış kâğıda yazmayın. Diğer kullanıcılar (geliştirici, operatör) daha sonra <b>Yönetim</b> ekranından eklenir.</div>
+<div class="note"><b>Lisans gerekli ekranı gelirse:</b> İlk açılışta bilgisayar internete bağlı olmalıdır. <code>lisans.colban.com.tr</code> adresine HTTPS (TCP 443) çıkışını kontrol edip <b>Durumu yenile</b>'ye basın. Bilgisayar internete çıkamayacaksa bu ekranda ilk yönetici hesabını oluşturup giriş yapın ve 9. bölümdeki gibi lisans isteyin.</div>
+
+<h2 class="pb">8. Örnek videoyla ilk deneme</h2>
+<p>Kurulumun doğru çalıştığını kamera bağlamadan, paketle gelen örnek videolarla görebilirsiniz.</p>
+<ol class="steps">
+<li><b>Projeler</b> ekranında <b>Şablondan oluştur</b> düğmesine basın.</li>
+<li>Bir şablon kartı seçin, <b>Proje adı</b> yazın ve <b>Oluştur</b>'a basın. Her şablon kendi örnek videosuyla gelir.</li>
+</ol>
+<img class="shot" src="img/03-sablondan-proje.png" alt="Şablondan oluştur penceresi"><div class="cap">Şablondan proje oluşturma</div>
+<ol class="steps" style="counter-reset: s 2">
+<li><b>Tasarım</b> ekranında <b>Denemeyi başlat</b>'a basın. <b>Canlı önizleme</b> alanında görüntü, altında <b>OK</b> ya da <b>NG</b> sonucu görünür.</li>
+<li>Deneme bitince <b>Denemeyi durdur</b>'a basın.</li>
+</ol>
+<img class="shot" src="img/05-sonuc-ok-ng.png" alt="Tasarım ekranında deneme"><div class="cap">Deneme çalışırken Tasarım ekranı</div>
+<div class="note">Deneme sırasında makineye/PLC'ye hiçbir sinyal gönderilmez; deneme tamamen güvenlidir.</div>
+<p class="cap" style="margin-top:2mm">Ekran görüntüleri 1.0.0 sürümünden alınmıştır; 1.1.0'da bazı pencereler farklı görünebilir. Bütün görüntüler yapay örneklerdir.</p>
+
+<h2 class="pb">9. 30 günlük deneme ve ticari lisans</h2>
+<h3>30 günlük deneme</h3>
+<p>Lisans dosyası olmadan kurulan uygulama <b>30 günlük denemeyle</b> çalışır; ayrıca başvurmanız gerekmez. Süre, uygulama onay sunucusuna ilk kez ulaştığında başlar ve bilgisayara bağlıdır. <b>Yeniden kurmak süreyi uzatmaz.</b></p>
+<table>
+<tr><td style="width:24%">Açık olanlar</td><td>Proje oluşturma, Tasarım ekranı, videoyla ve kamerayla deneme, ajan erişimi (MCP)</td></tr>
+<tr><td>Kapalı olanlar</td><td>Üretim ekranı (NÖBET) başlatılamaz, PLC'ye yazılmaz, rapor hazırlanamaz</td></tr>
+<tr><td>İnternet</td><td>Günde en az bir kez <code>lisans.colban.com.tr</code>, HTTPS (TCP 443). Bilgisayar kimliğinin geri çevrilemeyen özeti, tek kullanımlık rastgele bir sayı, ürün adı ve sürüm numarası gönderilir; proje, görüntü, kullanıcı adı ve parola gönderilmez.</td></tr>
+<tr><td>Bitince</td><td>30 gün dolunca ya da günlük onay alınamayınca uygulamanın tamamı kapanır ve <b>Lisans gerekli</b> ekranı açılır. Projeleriniz silinmez. Onay sorunu bağlantı gelince düzelir; süre dolduysa lisans gerekir.</td></tr>
+</table>
+<h3>Ticari lisans</h3>
+<p>Ticari lisans, tek bir bilgisayarda (istasyonda) canlı üretimi açar ve internet istemez. Üretim için ayrıca desteklenen bir kamera gerekir; bu paketteki Basler sınırı için 5. bölüme bakın.</p>
+<table>
+<tr><th style="width:24%">Paket</th><th>Kapsam</th></tr>
+<tr><td>Standart</td><td>2 kamera hakkı, üretim ekranı (NÖBET) ve PLC'ye yazma</td></tr>
+<tr><td>Pro</td><td>4 kamera hakkı, üretim ekranı (NÖBET) ve PLC'ye yazma, raporlar, ajan erişimi (MCP), derin öğrenme hakkı (derin öğrenme araçları bu sürümde üretimde çalışmaz)</td></tr>
+</table>
+<h3>Lisans isteme ve yükleme</h3>
+<ol class="steps">
+<li>Yönetici hesabıyla <b>Yönetim</b> → <b>Lisans</b> bölümünü açın. Uygulama kapandıysa <b>Lisans gerekli</b> ekranında giriş yapın; aynı düğmeler oradadır.</li>
+<li><b>Lisans isteğini indir</b> düğmesine basın. İnen <code>hezarfen-lisans-istegi-….json</code> dosyası yalnız bu bilgisayarı tanıtır; parola ya da proje bilgisi içermez. Dosya inmezse <b>Parmak izini kopyala</b> ile kopyalanan metni kullanın.</li>
+<li>Dosyayı <b>destek@colban.com.tr</b> adresine gönderin ve istediğiniz paketi (Standart ya da Pro) yazın.</li>
+<li>Gelen lisans dosyasını aynı bölümdeki <b>Lisans yükle</b> alanından yükleyin. <b>Lisans yüklendi.</b> bildirimi görünür.</li>
+</ol>
+<div class="note">Lisans bu bilgisayara bağlıdır; başka bir bilgisayarda çalışmaz. Makine kimliği, anakart, sistem diski ve ana ağ kartından iki ya da daha fazlası değişirse yeni lisans gerekir. Windows'ta Ubuntu'yu yeniden kurmak lisansı bozmaz.</div>
+
+<h2>10. Günlük kullanım</h2>
+<ul>
+<li><b>Açma:</b> Windows yeniden başladıktan sonra Başlat menüsünden <b>Ubuntu 24.04</b> penceresini bir kez açın; uygulama kendiliğinden başlar. Birkaç saniye sonra tarayıcıda <code>http://127.0.0.1:8080</code> adresini açın. (Ubuntu doğrudan kuruluysa bu adım gerekmez; uygulama bilgisayarla birlikte açılır.)</li>
+<li><b>Uygulamanın çalıştığını görme:</b><pre>docker ps</pre>Listede <code>hezarfen-demo</code> görünmelidir.</li>
+<li><b>Elle yeniden başlatma:</b><pre>docker restart hezarfen-demo</pre></li>
+<li><b>Verileriniz</b> (projeler, kullanıcılar, lisans) ayrı bir veri alanında durur; uygulamayı yeniden başlatmak ya da bilgisayarı kapatmak veri silmez.</li>
+</ul>
+
+<h2 class="pb">11. Yeni sürüme geçme</h2>
+<div class="warn"><b>1.0.0'dan geçiyorsanız önce okuyun:</b>
+<ul style="margin:1mm 0 0">
+<li><b>Lisans dosyanız yoksa</b> kullanım koşulunuz değişir: ilk onayla birlikte 30 günlük deneme başlar, günde en az bir kez internet gerekir ve süre bitince uygulamanın tamamı kapanır.</li>
+<li><b>Lisans dosyanız varsa</b> geçerli kaldığı sürece özellik kaybı olmadan çalışır.</li>
+<li><b>Üretim durur.</b> Yükseltmeyi planlı bir duruşta yapın.</li>
+<li><b>Eski sürüme dönüş desteklenmez.</b></li>
+</ul></div>
+<pre>curl -fsSL https://raw.githubusercontent.com/colban/hezarfen/main/kur.sh \
+  | sh -s -- --guncelle</pre>
+<p>Uygulamayı başka bir klasöre kurduysanız sonuna <code>--klasor</code> ile o klasörü ekleyin. En az 40 GB boş yer bırakın; yedek için ayrıca verinizin boyutu kadar yer ve yaklaşık 1 GB gerekir. Komut sırasıyla şunları yapar:</p>
+<ol class="steps">
+<li><b>İndirir ve doğrular.</b> Uygulama çalışmaya devam eder.</li>
+<li><b>Verilerinizi denetler.</b> Yeni sürüm, verilerinizi değiştirmeden okumayı dener; uygulama hâlâ çalışır. Okunamayan bir kayıt varsa “Yeni sürümün okuyamadığı veriler:” başlığıyla listeyi yazar ve <b>hiçbir şeyi değiştirmeden durur</b>.</li>
+<li><b>Uygulamayı durdurur ve yedek alır.</b> Projeler, kullanıcılar ve lisans şu dosyaya yazılır:<pre>~/hezarfen/yedek/&lt;eski sürüm&gt;_&lt;tarih-saat&gt;/istasyon-verisi.tar.gz</pre></li>
+<li><b>Yeni sürümü başlatır.</b> Port ve ağ ayarınız korunur. Yeni sürüm açılınca eski paket klasörü silinir, yedek kalır.</li>
+</ol>
+<div class="note"><b>Okunamayan veri listesi çıkarsa</b> listedeki projeyi kurulu sürümde açıp yeniden kaydedin ve komutu yeniden çalıştırın. Liste sürerse destek@colban.com.tr adresine gönderin.</div>
+<div class="note"><b>Yükseltme yarıda kalırsa</b> aynı komutu yeniden çalıştırın. Yeni sürüm hiç başlamadıysa betik eski sürümü yeniden başlatır; başladıysa eski sürüm açılmaz ve ilk alınan yedek korunur.</div>
+<div class="warn">Yedek, parola özetlerini ve lisansınızı içerir; başkasıyla paylaşmayın. Sorun olursa <code>yedek</code> klasörünü silmeyin.</div>
+
+<h2 class="pb">12. Kaldırma</h2>
+<pre>curl -fsSL https://raw.githubusercontent.com/colban/hezarfen/main/kaldir.sh | sh</pre>
+<p>Bu komut uygulamayı ve bilgisayar kimliği dosyasını siler. Projeler, kullanıcılar, lisans ve uygulama imajı <b>saklanır</b>. Seçenek vermek için komutun sonuna <code>-s --</code> ve seçeneği ekleyin:</p>
+<pre>curl -fsSL https://raw.githubusercontent.com/colban/hezarfen/main/kaldir.sh \
+  | sh -s -- --imaj</pre>
+<table>
+<tr><th style="width:24%">Seçenek</th><th>Ne yapar</th></tr>
+<tr><td><code>--klasor DIR</code></td><td>Başka bir klasöre kurduysanız o klasörü gösterir (varsayılan <code>~/hezarfen</code>).</td></tr>
+<tr><td><code>--veri-sil</code></td><td><b>Projeleri, kullanıcıları ve lisansı kalıcı olarak siler.</b> Geri alınamaz; önce paketteki <code>docs/06-yedekleme.md</code> kılavuzuyla yedek alın.</td></tr>
+<tr><td><code>--imaj</code></td><td>Yer açmak için uygulama imajlarını da siler.</td></tr>
+<tr><td><code>--kimlik-koru</code></td><td>Bilgisayar kimliği dosyasını silmez.</td></tr>
+</table>
+<div class="note">Kurulum klasörü ve içindeki <code>yedek</code> klasörü hiçbir seçenekle silinmez. Yer açmak için kendiniz silebilirsiniz; yedekler gerekiyorsa önce başka bir yere taşıyın.</div>
+
+<h2 class="pb">13. Sorun giderme</h2>
+<table class="long">
+<tr><th style="width:42%">Gördüğünüz</th><th>Ne yapılır</th></tr>
+<tr><td><code>HATA: Docker bulunamadı.</code></td><td>3. bölümü uygulayın; Ubuntu penceresini kapatıp açın.</td></tr>
+<tr><td><code>permission denied</code> (docker komutunda)</td><td>Ubuntu penceresini kapatıp yeniden açın. Sürerse <code>sudo usermod -aG docker $USER</code> komutunu tekrar çalıştırıp Windows'u yeniden başlatın.</td></tr>
+<tr><td><code>HATA: Parça indirilemedi</code> ya da <code>HATA: İndirilen parça bozuk</code></td><td>İnternet bağlantısını denetleyip 4. bölümdeki komutu yeniden çalıştırın; indirme kaldığı yerden sürer.</td></tr>
+<tr><td><code>HATA: Birleştirilen paket doğrulanamadı</code></td><td>Aynı komutu yeniden çalıştırın; bozuk dosyalar silinmiştir, paket baştan iner.</td></tr>
+<tr><td><code>HATA: Yetersiz disk alanı</code></td><td>Ubuntu'nun bulunduğu diskte yer açıp komutu yeniden çalıştırın.</td></tr>
+<tr><td><code>HATA: Arşiv bozuk.</code> ya da <code>FAILED</code></td><td>Paketi yeniden indirip açın. Elle kurulumda dosyaları USB bellekten yeniden kopyalayıp doğrulayın.</td></tr>
+<tr><td><code>HATA: İmaj yüklenemedi.</code></td><td>Diskte en az 25 GB boş yer açın, kurulumu yeniden çalıştırın.</td></tr>
+<tr><td><code>HATA: Uygulama 3 dakikada açılmadı.</code></td><td>Şu komutun çıktısını ÇOLBAN'a gönderin:<pre>docker logs hezarfen-demo 2&gt;&amp;1 | tail -100</pre></td></tr>
+<tr><td>Tarayıcıda sayfa açılmıyor</td><td>Ubuntu penceresini açın, <code>docker ps</code> ile <code>hezarfen-demo</code>'yu arayın. Yoksa 4. bölümdeki kurulum komutunu yeniden çalıştırın; kurulu sürümü başlatır.</td></tr>
+<tr><td>Port dolu</td><td>Kurulum komutunun sonuna <code>-s -- --port 8090</code> ekleyip yeniden çalıştırın, sonra <code>http://127.0.0.1:8090</code>.</td></tr>
+<tr><td>“Bu bilgisayarın kimliği uygulamaya verilmedi; lisans isteği alınamaz.”</td><td>4. bölümdeki kurulum komutunu yeniden çalıştırın.</td></tr>
+<tr><td><code>HATA: Bilgisayar kimliği …</code></td><td>Satırdaki adımı uygulayıp kurulumu yeniden çalıştırın. Kurulum klasörünü Ubuntu içindeki bir klasörde (ör. <code>~/hezarfen</code>) tutun, Windows sürücüsünde (<code>/mnt/...</code>) çalıştırmayın.</td></tr>
+<tr><td><b>Lisans gerekli</b> ekranı: “Deneme çevrimiçi doğrulanamadı…”</td><td>İnternet bağlantısını ve <code>lisans.colban.com.tr</code> adresine HTTPS (TCP 443) çıkışını kontrol edip <b>Durumu yenile</b>'ye basın.</td></tr>
+<tr><td><b>Lisans gerekli</b> ekranı: “30 günlük deneme süresi doldu…”</td><td>9. bölümdeki gibi lisans isteyin ve gelen dosyayı yükleyin.</td></tr>
+<tr><td><code>HATA: Yedek için yer yok</code></td><td>Satırda yazan kadar yer açıp yükseltme komutunu yeniden çalıştırın. Kurulu sürüm değişmedi.</td></tr>
+<tr><td><code>HATA: Yarıda kalmış bir yükseltme var</code></td><td>Satırda yazan yükseltme komutunu çalıştırın.</td></tr>
+<tr><td><code>HATA: Paket imzası doğrulanamadı</code></td><td>Paketi yalnız github.com/colban/hezarfen Releases sayfasından yeniden indirin. Sürerse ÇOLBAN'a bildirin.</td></tr>
+<tr><td><code>BİLGİ: Basler kamera kullanılamıyor</code></td><td>1.1.0 paketinde beklenen durumdur; kurulum sürer (5. bölüm).</td></tr>
+<tr><td>Yönetici parolası unutuldu</td><td>ÇOLBAN destekle iletişime geçin: <b>destek@colban.com.tr</b></td></tr>
+</table>
+<p>Ekranda gördüğünüz her uyarı Türkçe olarak ne yapılacağını söyler. Çözülmeyen bir durumda uyarının metnini <b>destek@colban.com.tr</b> adresine iletin (parola, lisans dosyası ya da müşteri görüntüsü göndermeyin). Ayrıntılı bilgi: <b>www.colban.com.tr</b> · <b>github.com/colban/hezarfen</b></p>
+
+<h2 class="pb">14. Kurulum kontrol listesi</h2>
+<ul class="check">
+<li>Ubuntu 24.04 kuruldu, kullanıcı adı ve parola not edildi</li>
+<li><code>docker version</code> Client ve Server bölümlerini gösteriyor</li>
+<li>Kurulum komutu parçaları indirip doğruladı</li>
+<li>Kurulum “Hazır: …” satırıyla bitti</li>
+<li>Tarayıcıda giriş ekranı açıldı, yönetici hesabı oluşturuldu</li>
+<li>Şablondan proje oluşturuldu, denemede OK/NG sonucu görüldü</li>
+<li>Deneme kullanılacaksa <code>lisans.colban.com.tr</code> adresine çıkış açık, üst çubukta kalan gün görünüyor</li>
+<li>Ticari lisans alınacaksa istek dosyası ÇOLBAN'a gönderildi, gelen lisans yüklendi</li>
+<li>Kullanılacak kamera 5. bölümdeki tabloya göre kontrol edildi</li>
+</ul>
+<p style="margin-top:10mm;color:#5b6b67;font-size:9pt">Kurulumu yapan: ______________________ &nbsp;&nbsp; Tarih: ____________ &nbsp;&nbsp; İmza: ______________</p>
+</body></html>

@@ -1,6 +1,6 @@
 # HEZARFEN Lisanslama Rehberi
 
-Bu belge HEZARFEN'in nasıl lisanslandığını, lisanssız neyin kullanılabildiğini ve pakette bulunan üçüncü taraf yazılımların koşullarını sade bir dille anlatır. Bağlayıcı koşullar, satış sözleşmesi ve son kullanıcı lisans sözleşmesindedir (EULA); bu belge onların yerini almaz.
+Bu belge HEZARFEN'in nasıl lisanslandığını, 30 günlük denemede neyin kullanılabildiğini ve pakette bulunan üçüncü taraf yazılımların koşullarını sade bir dille anlatır. Bağlayıcı koşullar, satış sözleşmesi ve son kullanıcı lisans sözleşmesindedir (EULA); bu belge onların yerini almaz.
 
 ## 1. HEZARFEN tescilli bir yazılımdır
 
@@ -11,18 +11,29 @@ Bu belge HEZARFEN'in nasıl lisanslandığını, lisanssız neyin kullanılabild
 
 ## 2. Kullanım türleri
 
-**1. Ücretsiz kullanın, lisans gerekmez.**
-Programı kurduğunuz anda kullanmaya başlarsınız. Proje oluşturabilir, denetimi tasarlayabilir, örnek videolarla ya da kendi kaydettiğiniz videolarla deneyebilirsiniz. Süre sınırı yoktur. Kapalı olan tek şey, sonucu PLC'ye yazan canlı üretim ekranıdır (NÖBET).
+**1. Kurun ve 30 gün deneyin.**
+Lisans dosyası olmadan kurulan uygulama 30 günlük denemeyle çalışır; ayrıca başvurmanız gerekmez.
 
-**2. Kendi hattınızda 30 gün ücretsiz deneyin: deneme lisansı.**
-Kamerayı ve PLC'yi bağlayıp gerçek üretimde denemek isterseniz bizden deneme lisansı isteyin. 30 gün boyunca canlı üretim dahil her şey açılır. Deneme lisansı her bilgisayara yalnız bir kez verilir.
+- **Başlangıç:** Süre, uygulama onay sunucusuna ilk kez ulaştığında başlar ve bilgisayara bağlıdır. **Yeniden kurmak süreyi uzatmaz.**
+- **İnternet:** Bilgisayar günde en az bir kez `lisans.colban.com.tr` adresine HTTPS (TCP 443) ile ulaşmalıdır. Gelen bağlantı gerekmez.
+- **Açık olanlar:** Proje oluşturma, Tasarım ekranı, videoyla ve kamerayla deneme, ajan erişimi (MCP).
+- **Kapalı olanlar:** Üretim ekranı (NÖBET) başlatılamaz, **PLC'ye yazılmaz** ve rapor hazırlanamaz.
+- **Bitiş:** 30 gün dolunca ya da günlük onay alınamayınca uygulamanın tamamı kapanır ve **Lisans gerekli** ekranı açılır. Projeleriniz ve verileriniz **silinmez**. Onay sorunu bağlantı gelince düzelir; süre dolduysa lisans yüklemeniz gerekir.
 
-**3. Üretimde sürekli kullanın: ticari lisans.**
-Satın alınan lisans, programın kurulu olduğu tek bir bilgisayarda (istasyonda) canlı üretimi açar. Birden fazla istasyon için her bilgisayara ayrı lisans gerekir. Fiyat ve koşullar satış sözleşmesinde belirlenir.
+**2. Üretimde kullanın: ticari lisans.**
+Ticari lisans, programın kurulu olduğu tek bir bilgisayarda (istasyonda) canlı üretimi açar. Üretim yalnız Basler GigE kamerayla çalışır; herkese açık 1.1.0 kurulum paketi Basler kamerayı henüz açamadığından, üretim için lisans almadan önce ÇOLBAN destek ile görüşün. Geçerli lisans yüklü bilgisayar internete bağlanmak zorunda değildir. Birden fazla istasyon için her bilgisayara ayrı lisans gerekir. Fiyat ve koşullar satış sözleşmesinde belirlenir.
 
-Lisanssız kullanımda **PLC'ye sinyal gönderilmez** ve canlı üretim ekranı (NÖBET) açılmaz.
+| | Standart | Pro |
+|---|---|---|
+| Üretim ekranı (NÖBET) ve PLC'ye yazma | Var | Var |
+| Kamera hakkı | 2 | 4 |
+| Raporlar | Yok | Var |
+| Ajan erişimi (MCP) | Yok | Var |
+| Derin öğrenme (ONNX, TensorRT) hakkı | Yok | Var; bu araçlar bu sürümde üretimde çalışmaz |
 
-Deneme süresi bitince yazılım lisanssız kullanıma döner; projeleriniz ve verileriniz **silinmez**.
+Lisansınızın tam kapsamı **Yönetim → Lisans** bölümünde görünür. Bu sürümde bir üretim projesi tek kamerayla çalışır. Tasarım ekranındaki araçlar pakete göre kısıtlanmaz.
+
+**1.0.0 kullananlar:** 1.0.0'da lisanssız Tasarım ve video denemesi süresizdi. 1.1.0'a yükseltince yukarıdaki 30 günlük deneme koşulu geçerli olur. 1.0.0 için verilmiş, paket adı taşımayan lisans dosyaları geçerli kaldıkları sürece bütün özellikleri açık tutar.
 
 ## 3. Lisans bilgisayara bağlıdır
 
@@ -34,21 +45,24 @@ Deneme süresi bitince yazılım lisanssız kullanıma döner; projeleriniz ve v
 
 ## 4. Lisans alma
 
-1. **Yönetim → Lisans** bölümünden **Lisans isteğini indir**'e basın.
-2. İnen dosyayı ÇOLBAN'a gönderin. Bu dosya yalnız bilgisayar kimliğini içerir; **parola, proje veya görüntü içermez.**
+1. **Yönetim → Lisans** bölümünden **Lisans isteğini indir**'e basın. Uygulama kapandıysa **Lisans gerekli** ekranında yönetici hesabıyla giriş yapın; aynı düğmeler oradadır.
+2. İnen dosyayı destek@colban.com.tr adresine gönderin ve istediğiniz paketi yazın. Bu dosya yalnız bilgisayar kimliğini içerir; **parola, proje veya görüntü içermez.**
 3. ÇOLBAN'ın gönderdiği imzalı lisans dosyasını **Lisans yükle** alanından yükleyin.
 
 Lisans dosyaları ÇOLBAN tarafından dijital olarak imzalanır. Dosya üzerinde yapılan en küçük değişiklik lisansı geçersiz kılar.
 
 ## 5. Lisans denetimi nasıl çalışır?
 
-- Denetim **tamamen bilgisayarınızda** yapılır. İnternet bağlantısı gerekmez; ÇOLBAN'a veya başka bir sunucuya bilgi gönderilmez.
+- **Ticari lisans** tamamen bilgisayarınızda denetlenir. Lisans geçerli olduğu sürece internet gerekmez ve ÇOLBAN'a bilgi gönderilmez.
+- **30 günlük deneme** `lisans.colban.com.tr` sunucusundan imzalı onay alır. Uygulama açıkken onayı saatte bir yeniler; bir onay 24 saat geçerlidir.
+- **Denemede sunucuya gönderilenler:** bilgisayar kimliğinin geri çevrilemeyen özeti (SHA-256), tek kullanımlık rastgele bir sayı, ürün adı ve sürüm numarası. Sunucu özeti, sürümü, ilk ve son onay zamanını ve onay sayısını kaydeder. Her internet bağlantısında olduğu gibi IP adresiniz de sunucuya görünür. Ham seri numaraları, projeler, görüntüler, kullanıcı adları ve parolalar gönderilmez.
+- Lisansın süresi, varsa ek süresiyle birlikte dolarsa ya da lisans başka nedenle geçersiz kalırsa PLC'ye yazma kapanır ve bilgisayar deneme koşullarına döner. Deneme hakkı bitmişse uygulama kapanır. Lisansın son 30 gününde **Yönetim → Lisans** bölümünde uyarı görünür.
 - Bilgisayar saati 10 dakikadan fazla geriye alınırsa üretim izni kapanır ve “Doğrulama saati geçersiz. İstasyonun UTC saatini düzeltin.” mesajı görünür. Saati düzeltin; sürerse ÇOLBAN destek ile görüşün.
 - Lisans geçerli değilse yazılım PLC'ye sinyal göndermez. Üretim hattınızı buna göre planlayın: HEZARFEN bir **güvenlik bileşeni değildir**, acil durdurma veya makine güvenlik devrelerinin yerine kullanılamaz.
 
 ## 6. Üçüncü taraf yazılımlar
 
-HEZARFEN, açık kaynak ve ticari üçüncü taraf bileşenler içerir. Tam liste ve lisans metinleri paketin içindedir (`THIRD-PARTY-NOTICES` dosyaları).
+HEZARFEN, açık kaynak ve ticari üçüncü taraf bileşenler içerir. Bildirim ve lisans metinleri kurulum paketinin `THIRD-PARTY` klasöründedir; uygulama imajının içinde de `THIRD-PARTY-NOTICES` dosyaları bulunur. Metinlere ulaşamazsanız destek@colban.com.tr adresinden isteyin.
 
 | Grup | Örnekler | Koşul |
 |---|---|---|
@@ -56,7 +70,7 @@ HEZARFEN, açık kaynak ve ticari üçüncü taraf bileşenler içerir. Tam list
 | LGPL kütüphaneleri | asyncua (OPC UA), GNU C kütüphanesi, GLib, GStreamer | Bu kütüphaneleri değiştirme ve yeniden bağlama hakkınız saklıdır; kaynak kodlarını ÇOLBAN'dan isteyebilirsiniz (aşağıda) |
 | Zayıf copyleft (MPL-2.0) | certifi, ml-dtypes | Değiştirilmeden dağıtılır; kaynakları üreticilerinin sitesindedir |
 | NVIDIA | CUDA, cuDNN, TensorRT çalışma kütüphaneleri | Yalnız HEZARFEN'in bir parçası olarak kullanılabilir; ayrı dağıtılamaz. NVIDIA'nın lisans koşulları geçerlidir |
-| Basler | pylon / pypylon (Basler kameralar için) | Pakette **yoktur**. Basler kamera kullanacaksanız Basler'in sitesinden kendiniz indirip kurarsınız |
+| Basler | pylon / pypylon (Basler kameralar için) | Pakette **yoktur**; Basler'in lisans koşulları geçerlidir. Herkese açık 1.1.0 paketi, Basler'in sitesinden indirilen dosyaları henüz kabul etmez ([ayrıntı](KURULUM.md#kamera-ve-ekran-kartı)) |
 
 ### Kaynak kodu teklifi
 
@@ -66,12 +80,12 @@ Bu teklif yalnız üçüncü taraf açık kaynak bileşenleri kapsar; HEZARFEN'i
 
 ## 7. Verileriniz
 
-- Projeleriniz, kullanıcı hesapları, kayıtlar ve görüntüler yalnız sizin bilgisayarınızda saklanır.
+- Projeleriniz, kullanıcı hesapları, kayıtlar ve görüntüler yalnız sizin bilgisayarınızda saklanır; uygulama bunları ÇOLBAN'a göndermez.
 - Kamera görüntülerinde çalışanlarınız görünebilir; bu görüntülerle ilgili kişisel veri yükümlülükleri (ör. çalışan bilgilendirmesi) kullanıcı firmaya aittir.
 - ÇOLBAN destek, ancak sizin yazılı talebiniz ve izninizle verilerinize erişir.
 
 ## 8. İletişim
 
-Lisans, deneme lisansı, donanım değişimi ve kaynak kodu talepleri için: **destek@colban.com.tr**.
+Lisans, deneme, donanım değişimi ve kaynak kodu talepleri için: **destek@colban.com.tr**.
 
 Web: [www.colban.com.tr](https://www.colban.com.tr)
