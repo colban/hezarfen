@@ -16,7 +16,7 @@ DESTEK="destek@colban.com.tr"
 # Paketleri imzalayan ÇOLBAN anahtarının açık yarısı (Ed25519, PEM'in base64 satırı). Yayından önce yazılır.
 # Yazılı değilse paketin kendi içindeki anahtar kullanılır: bu, bozulmayı ve eksik imzayı yakalar ama paketi
 # değiştirip kendi anahtarıyla yeniden imzalayan birini yakalamaz.
-PAKET_ACIK_ANAHTAR='@@HEZARFEN_PAKET_ACIK_ANAHTAR@@'
+PAKET_ACIK_ANAHTAR='MCowBQYDK2VwAyEAhzHBPphxJj1Jcp5uMxkmabzTr/yIfwTId8halWnk3BE='
 # 1.0.0 paketi imzadan önce yayımlandı; yalnız bu ad ve bu SHA256SUMS özetiyle kabul edilir.
 SURUM_100='hezarfen-musteri-2026-12-13-f668003a'
 SURUM_100_OZET='3946e24f16b5fa7f48d254b1660262c5f2b211ca211a6f4ff02626c956b6486b'
