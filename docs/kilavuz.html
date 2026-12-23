@@ -63,7 +63,7 @@ tr { page-break-inside: avoid; } table.long { page-break-inside: auto; }
 <table>
 <tr><th>Gereksinim</th><th>Açıklama</th></tr>
 <tr><td>İşletim sistemi</td><td>Windows 11, 64 bit (ya da doğrudan Ubuntu 24.04 kurulu bilgisayar)</td></tr>
-<tr><td>Boş disk alanı</td><td>En az <b>45 GB</b> (güncel paket boyutu Releases sayfasındadır; kurulum betiği işi biten indirme dosyalarını kendisi siler). Yükseltmede veri yedeği için ek yer gerekir.</td></tr>
+<tr><td>Boş disk alanı</td><td>En az <b>45 GB</b> (indirilen paket yaklaşık 8,66 GB, kurulu uygulama imajı yaklaşık 23 GB; kurulum betiği işi biten indirme dosyalarını kendisi siler). Yükseltmede veri yedeği için ek yer gerekir.</td></tr>
 <tr><td>Yetki</td><td>Bilgisayarda yönetici (administrator) hakları</td></tr>
 <tr><td>İnternet</td><td>Kurulum sırasında (Ubuntu, Docker ve HEZARFEN paketi) ve 30 günlük deneme boyunca. Denemede bilgisayar günde en az bir kez <code>lisans.colban.com.tr</code> adresine HTTPS (TCP 443) ile ulaşmalıdır; güvenlik duvarında bu çıkışa izin verin. Geçerli ticari lisans yüklü bilgisayar internet istemez.</td></tr>
 <tr><td>Süre</td><td>Toplam yaklaşık 45–90 dakika (çoğu indirme beklemesi; internet hızına bağlıdır)</td></tr>
@@ -126,16 +126,16 @@ sudo usermod -aG docker $USER</pre></li>
 <h2 class="pb">6. İnternetsiz bilgisayara kurulum (isteğe bağlı)</h2>
 <p>Kurulacak bilgisayar internete çıkamıyorsa paketi başka bir bilgisayarda indirin:</p>
 <ol class="steps">
-<li><b>github.com/colban/hezarfen</b> sayfasında sağdaki <b>Releases</b> bağlantısını açın ve son sürümdeki bütün dosyaları indirin: <code>.part-aa</code>, <code>.part-ab</code> … ile biten bütün parçalar, <code>PARTS.sha256</code>, <code>SURUM</code> ve <code>.tar.gz.sha256</code>.</li>
+<li><b>github.com/colban/hezarfen</b> sayfasında sağdaki <b>Releases</b> bağlantısını açın ve son sürümdeki bütün dosyaları indirin: <code>.part-aa</code> … <code>.part-ae</code> ile biten 5 parça (toplam yaklaşık 8,66 GB), <code>PARTS.sha256</code>, <code>SURUM</code> ve <code>.tar.gz.sha256</code>.</li>
 <li>Dosyaları <b>exFAT</b> ya da <b>NTFS</b> biçimli bir USB belleğe kopyalayın (FAT32 biçimli bellek 4 GB'tan büyük dosyayı almaz; birleşmiş paket bundan büyüktür).</li>
 <li>Kurulacak bilgisayarda dosyaları Ubuntu içindeki bir klasöre kopyalayın (Windows'taki <code>E:</code> sürücüsü Ubuntu'da <code>/mnt/e</code> olarak görünür), sonra:<pre>mkdir -p ~/hezarfen &amp;&amp; cd ~/hezarfen
 cp /mnt/e/hezarfen-musteri-* /mnt/e/PARTS.sha256 /mnt/e/SURUM .
 sha256sum -c PARTS.sha256
-cat hezarfen-musteri-*.part-* &gt; hezarfen-musteri-&lt;tarih&gt;-&lt;kod&gt;.tar.gz
-sha256sum -c hezarfen-musteri-&lt;tarih&gt;-&lt;kod&gt;.tar.gz.sha256
-tar -xzf hezarfen-musteri-&lt;tarih&gt;-&lt;kod&gt;.tar.gz
-cd hezarfen-musteri-&lt;tarih&gt;-&lt;kod&gt;
-sh demo-kur.sh 8080</pre><code>&lt;tarih&gt;-&lt;kod&gt;</code> yerine indirdiğiniz dosyanın adındaki tarihi ve kodu yazın. Doğrulama satırlarının sonunda <span class="ok">OK</span> yazmalıdır.</li>
+cat hezarfen-musteri-*.part-* &gt; hezarfen-musteri-2026-12-23-e4fb32a6.tar.gz
+sha256sum -c hezarfen-musteri-2026-12-23-e4fb32a6.tar.gz.sha256
+tar -xzf hezarfen-musteri-2026-12-23-e4fb32a6.tar.gz
+cd hezarfen-musteri-2026-12-23-e4fb32a6
+sh demo-kur.sh 8080</pre>Başka bir sürüm indirdiyseniz komutlardaki adı indirdiğiniz dosyanın adıyla değiştirin. Doğrulama satırlarının sonunda <span class="ok">OK</span> yazmalıdır.</li>
 </ol>
 <div class="note">Kurulum bitince yer açmak için parçaları ve <code>.tar.gz</code> dosyasını silebilirsiniz. İnternetsiz ilk açılış 7. bölümdedir.</div>
 

@@ -72,7 +72,7 @@ Tasarım ekranında 70 araç vardır. 36 görüntü işleme, 19 bulma ve ölçme
 
 | Kamera türü | Nasıl bağlanır | Tasarım ve deneme | Üretim (NÖBET) | Not |
 | --- | --- | --- | --- | --- |
-| **Basler GigE Vision** endüstriyel kamera | Ethernet (GigE), Basler pylon sürücüsüyle | ✅ | ✅ | Üretimde bu sürümde desteklenen tek kamera budur. Donanım tetiği (FrameStart) ve tetik sayacı kullanılır. **Bu sayfadaki 1.1.0 kurulum paketi Basler kamerayı henüz açamaz;** aşağıdaki nota bakın. |
+| **Basler GigE Vision** endüstriyel kamera | Ethernet (GigE), Basler pylon sürücüsüyle | ✅ | ✅ | Üretimde bu sürümde desteklenen tek kamera budur. Donanım tetiği (FrameStart) ve tetik sayacı kullanılır. **Bu sayfadaki 1.1.0 kurulum paketinde Basler sürücüsü yoktur ve paket Basler kamerayı henüz açamaz;** aşağıdaki nota bakın. |
 | **Hikrobot** endüstriyel kamera (GigE / USB3) | Hikrobot MVS sürücüsüyle | ✅ | — | MVS sürücüsü gerekir. Sürücü bu sayfadaki pakette yoktur ve kurulum betiği onu bağlamaz; bu paketle çalışmaz. |
 | **USB kamera (UVC)**: web kamerası, USB mikroskop vb. | Bilgisayara USB ile takılı, ör. `/dev/video0` | ✅ | — | Kamerayı kurulumdan önce takın; kurulum betiği uygulamaya bağlar. **Kameraları bul** düğmesi listeler. |
 | **IP / ağ kamerası (RTSP)**: güvenlik kameraları, çoğu IP kamera | Ağ üzerinden `rtsp://` adresiyle | ✅ | — | **Kamerayı bul** düğmesi adresi arar; adresi elle de yazabilirsiniz. Kullanıcı adı ve parola projeye kaydedilmez. |
@@ -87,7 +87,7 @@ Tasarım ekranında 70 araç vardır. 36 görüntü işleme, 19 bulma ve ölçme
 > - **Video dosyası ve ağ kamerası (RTSP):** Ek bir işlem gerekmez.
 > - **USB kamera:** Kurulum betiği, Ubuntu'nun gördüğü kameraları (`/dev/video*`) uygulamaya bağlar. Kamera takar ya da çıkarırsanız kurulum komutunu yeniden çalıştırın. Windows + WSL2'de Windows'a takılan USB kamera Ubuntu'da kendiliğinden görünmez.
 > - **NVIDIA ekran kartı:** Sürücü ve NVIDIA Container Toolkit çalışıyorsa kart bağlanır; yoksa uygulama işlemciyle çalışır.
-> - **Basler:** 1.1.0 paketinde Basler dosyalarının doğrulama kaydı henüz tamamlanmadığı için betik Basler dosyalarını kabul etmez. **Üretim (NÖBET) yalnız Basler kamerayla çalıştığından bu paketle gerçek üretim başlatılamaz.** Kurulum sürer, tasarım ve deneme çalışır.
+> - **Basler:** Basler dosyaları 1.1.0 paketinde yoktur. Paketteki doğrulama kaydı henüz tamamlanmadığı için betik, Basler'in sitesinden indirdiğiniz dosyaları da kabul etmez. **Üretim (NÖBET) yalnız Basler kamerayla çalıştığından bu paketle gerçek üretim başlatılamaz.** Kurulum sürer, tasarım ve deneme çalışır.
 >
 > Üretim hattı kurmadan ya da Basler/Hikrobot kamera almadan önce [destek@colban.com.tr](mailto:destek@colban.com.tr) adresine yazın. Ayrıntı: [docs/KURULUM.md → Kamera ve ekran kartı](docs/KURULUM.md#kamera-ve-ekran-kartı).
 
@@ -163,7 +163,7 @@ Raporlar Pro pakette açıktır. 30 günlük denemede çıkış izni kapalı old
 
 Ayrıntılı, resimli anlatım: **[Kurulum ve İlk Kullanım Kılavuzu (PDF)](docs/HEZARFEN-Kurulum-Kilavuzu.pdf)** · Metin hâli: [docs/KURULUM.md](docs/KURULUM.md)
 
-**Gerekenler:** Ubuntu 24.04 ya da Windows 11 + WSL2 (Ubuntu 24.04), Docker, en az 45 GB boş disk. Kurulum ve deneme için kamera, PLC ve NVIDIA ekran kartı gerekmez. Deneme süresince internet gerekir: bilgisayar günde en az bir kez `lisans.colban.com.tr` adresine HTTPS (TCP 443) ile ulaşmalıdır.
+**Gerekenler:** Ubuntu 24.04 ya da Windows 11 + WSL2 (Ubuntu 24.04), Docker, en az 45 GB boş disk (indirilen paket yaklaşık 8,66 GB, kurulu uygulama imajı yaklaşık 23 GB). Kurulum ve deneme için kamera, PLC ve NVIDIA ekran kartı gerekmez. Deneme süresince internet gerekir: bilgisayar günde en az bir kez `lisans.colban.com.tr` adresine HTTPS (TCP 443) ile ulaşmalıdır.
 
 > **1.0.0 kullanıyorsanız önce okuyun:** 1.1.0'da lisanssız kullanım koşulu değişti. Lisanssız kurulum artık süresiz değildir; 30 günlük, internetten onaylanan denemeyle çalışır ve süre bitince uygulama kapanır. Yükseltmeden önce [1.0.0'dan yükseltme](#100dan-yükseltme) bölümünü okuyun.
 
@@ -173,7 +173,7 @@ Ubuntu penceresinde tek satır:
 curl -fsSL https://raw.githubusercontent.com/colban/hezarfen/main/kur.sh | sh
 ```
 
-Komut, paketi bu sayfanın [Releases](https://github.com/colban/hezarfen/releases) bölümünden indirir (1.0.0 paketi yaklaşık 8,7 GB idi; güncel boyut Releases sayfasındadır). Ardından her parçayı doğrular, birleştirip kurar. Bitince şu satır görünür:
+Komut, paketi bu sayfanın [Releases](https://github.com/colban/hezarfen/releases) bölümünden indirir (1.1.0: yaklaşık 8,66 GB, 5 parça). Ardından her parçayı doğrular, birleştirip kurar. Bitince şu satır görünür:
 
 ```
 Hazır: tarayıcıda http://127.0.0.1:8080 adresini açın.
@@ -215,7 +215,7 @@ curl -fsSL https://raw.githubusercontent.com/colban/hezarfen/main/kur.sh | sh -s
 
 | Seçenek | Açıklama |
 | --- | --- |
-| `--surum TAG` | Belirli sürümü kurar (örn. `v1.1.0-xxxxxxxx`; adlar Releases sayfasındadır). Verilmezse en son sürüm kurulur. |
+| `--surum TAG` | Belirli sürümü kurar (örn. `v1.1.0-e4fb32a6`; adlar Releases sayfasındadır). Verilmezse en son sürüm kurulur. |
 | `--port PORT` | Uygulama portu. Verilmezse kurulu port korunur; ilk kurulumda 8080. |
 | `--klasor DIR` | Kurulum klasörü (varsayılan `~/hezarfen`). |
 | `--guncelle` | Kurulu uygulamayı yeni sürüme yükseltir ([önce okuyun](#100dan-yükseltme)). |
@@ -226,11 +226,13 @@ curl -fsSL https://raw.githubusercontent.com/colban/hezarfen/main/kur.sh | sh -s
 
 ```sh
 sha256sum -c PARTS.sha256
-cat hezarfen-musteri-*.part-* > hezarfen-musteri-<tarih>-<kod>.tar.gz
-sha256sum -c hezarfen-musteri-<tarih>-<kod>.tar.gz.sha256
-tar -xzf hezarfen-musteri-<tarih>-<kod>.tar.gz
-cd hezarfen-musteri-<tarih>-<kod> && sh demo-kur.sh 8080
+cat hezarfen-musteri-2026-12-23-e4fb32a6.tar.gz.part-* > hezarfen-musteri-2026-12-23-e4fb32a6.tar.gz
+sha256sum -c hezarfen-musteri-2026-12-23-e4fb32a6.tar.gz.sha256
+tar -xzf hezarfen-musteri-2026-12-23-e4fb32a6.tar.gz
+cd hezarfen-musteri-2026-12-23-e4fb32a6 && sh demo-kur.sh 8080
 ```
+
+Başka bir sürüm indirdiyseniz komutlardaki adı indirdiğiniz dosyanın adıyla değiştirin.
 
 **Kaldırma:**
 
@@ -293,7 +295,7 @@ Destek isterken parola, lisans dosyası ya da müşteri görüntüsü göndermey
 <summary>Yayın (yalnız ÇOLBAN personeli)</summary>
 
 ```sh
-bash scripts/yayinla.sh hezarfen-musteri-<tarih>-<kod>.tar.gz v1.1.0-<kod>
+bash scripts/yayinla.sh hezarfen-musteri-2026-12-23-e4fb32a6.tar.gz v1.1.0-e4fb32a6
 ```
 
 Betik paketi doğrular, parçalara ayırır, `PARTS.sha256` ve `SURUM` dosyalarını yazar ve `gh release create ...` komutunu yazdırır (kendisi çalıştırmaz).

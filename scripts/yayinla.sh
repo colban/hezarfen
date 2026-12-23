@@ -6,7 +6,7 @@ set -eu
 
 usage() {
     echo "Kullanım: bash yayinla.sh <paket.tar.gz> <tag> [--cikti DIR]" >&2
-    echo "Örnek: bash yayinla.sh hezarfen-musteri-2026-12-12-abcd1234.tar.gz v1.0.0-abcd1234" >&2
+    echo "Örnek: bash yayinla.sh hezarfen-musteri-2026-12-23-e4fb32a6.tar.gz v1.1.0-e4fb32a6" >&2
 }
 
 if [ $# -lt 2 ]; then
@@ -49,7 +49,7 @@ if [ ! -f "${paket}.sha256" ]; then
     echo "HATA: Paketin özet dosyası yok: ${paket}.sha256. Paket ile aynı dizinde olmalıdır; paketlemeyi yeniden çalıştırın." >&2; exit 1
 fi
 if ! printf '%s\n' "$tag_arg" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+-[0-9a-f]{8}$'; then
-    echo "HATA: Etiket biçimi geçersiz: '$tag_arg'. Beklenen biçim: v1.0.0-abcd1234" >&2; exit 1
+    echo "HATA: Etiket biçimi geçersiz: '$tag_arg'. Beklenen biçim: v1.1.0-e4fb32a6" >&2; exit 1
 fi
 
 # Özet dosyası tam olarak bu paketi (yolsuz adıyla) içermeli, sonra doğrulanmalı.

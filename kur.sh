@@ -28,7 +28,7 @@ Kullanım: sh kur.sh [SEÇENEKLER]
 
 Seçenekler:
   --guncelle      Kurulu sürümü yükseltir. Önce verilerin yedeğini alır; port ve ağ ayarı korunur.
-  --surum TAG     Belirli bir sürümü kurar (örn. v1.0.0-abcdef12). Verilmezse en son sürüm kurulur.
+  --surum TAG     Belirli bir sürümü kurar (örn. v1.1.0-e4fb32a6). Verilmezse en son sürüm kurulur.
   --port PORT     Uygulamanın portu (1-65535). Verilmezse kurulu port korunur; ilk kurulumda 8080.
   --klasor DIR    Kurulum hedef klasörü (varsayılan: ~/hezarfen).
   -h, --help      Bu yardımı gösterir.
@@ -561,7 +561,7 @@ while [ $# -gt 0 ]; do
     case "$1" in
         --guncelle) GUNCELLE=1 ;;
         --surum)
-            [ $# -ge 2 ] || error "--surum seçeneği bir değer istiyor (örn. v1.0.0-abcdef12). Komutu düzeltip yeniden çalıştırın."
+            [ $# -ge 2 ] || error "--surum seçeneği bir değer istiyor (örn. v1.1.0-e4fb32a6). Komutu düzeltip yeniden çalıştırın."
             SURUM_TAG=$2; shift ;;
         --port)
             [ $# -ge 2 ] || error "--port seçeneği bir değer istiyor (1-65535 arası tam sayı). Komutu düzeltip yeniden çalıştırın."
