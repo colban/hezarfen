@@ -31,7 +31,7 @@ Adımları sırayla uygulayın. Kod kutularındaki komutları olduğu gibi kopya
 | Yetki | Bilgisayarda yönetici hakları (Ubuntu'da `sudo`) |
 | İnternet | Kurulum sırasında (Ubuntu, Docker ve paket indirmesi) ve 30 günlük deneme boyunca. Denemede bilgisayar ilk açılışta ve sonra günde en az bir kez `lisans.colban.com.tr` adresine HTTPS (TCP 443) ile ulaşmalıdır; güvenlik duvarında bu çıkışa izin verin. Geçerli ticari lisans yüklü bilgisayar internet istemez. |
 | Süre | Toplam 45–90 dakika; çoğu indirme beklemesidir |
-| Kamera / PLC | İlk kurulum ve deneme için gerekmez; örnek videolar pakette gelir. Bu paketle video dosyası, ağ kamerası (RTSP) ve USB kamera kullanılır; Basler ve Hikrobot kullanılamaz ([ayrıntı](#kamera-ve-ekran-kartı)). Desteklenen kameralar: [README → Hangi kameralar bağlanabilir?](../README.md#hangi-kameralar-bağlanabilir) |
+| Kamera / PLC | İlk kurulum ve deneme için gerekmez; örnek videolar pakette gelir. Bu paketle video dosyası, ağ kamerası (RTSP) ve USB kamera kullanılır. Basler kamera için sürücüyü [siz hazırlarsınız](#basler-kamerayı-hazırlama); Hikrobot kullanılamaz. Desteklenen kameralar: [README → Hangi kameralar bağlanabilir?](../README.md#hangi-kameralar-bağlanabilir) |
 
 > **İnternetsiz bilgisayar:** Deneme internetsiz açılmaz: ilk onay alınmadan uygulama **Lisans gerekli** ekranında kalır. Bu ekranda yönetici hesabını oluşturup lisans isteyebilir ve gelen lisansı yükleyebilirsiniz ([5. bölüm](#5-uygulamayı-ilk-açma-ve-yönetici-hesabı)). Paketi internete bağlı başka bir bilgisayarda indirip USB bellekle taşıyabilirsiniz (bkz. [4.3](#43-usb-bellekle-internetsiz-kurulum)). Parçaları birleştirmeden kopyalayın; birleşmiş paketi taşıyacaksanız USB bellek **exFAT** veya **NTFS** biçimli olmalıdır (FAT32 4 GB'tan büyük dosyayı almaz).
 
@@ -158,10 +158,39 @@ Kamera takar ya da çıkarırsanız veya ekran kartı sürücüsü kurarsanız [
 | Ağ kamerası (RTSP) | Kurulumda bir işlem gerekmez; kamerayı uygulamadan eklersiniz. |
 | USB kamera (UVC) | Kamerayı kurulumdan önce takın. Betik, Ubuntu'nun gördüğü kameraları bağlar; `ls /dev/video*` ile bakabilirsiniz. Windows + WSL2'de Windows'a takılan kamera Ubuntu'da kendiliğinden görünmez. Kamera takılı değilken bilgisayar yeniden başlarsa uygulama açılmayabilir; kurulum komutunu yeniden çalıştırın. |
 | NVIDIA ekran kartı | NVIDIA sürücüsü ve NVIDIA Container Toolkit çalışıyorsa bağlanır. Yoksa uygulama işlemciyle çalışır. |
-| Basler kamera | **1.1.0 paketinde kullanılamaz.** Basler dosyaları pakette yoktur; paketteki doğrulama kaydı da henüz tamamlanmadığı için betik, Basler'in sitesinden indirdiğiniz dosyaları kabul etmez. “Pylon sabitleme kaydı eksik ya da geçersiz…” satırı bunu bildirir; kurulum sürer. |
+| Basler kamera | Sürücü pakette yoktur; [Basler kamerayı hazırlama](#basler-kamerayı-hazırlama) adımlarını bir kez uygulayın. Hazırsa betik `BİLGİ: Basler pylon bağlandı.` yazar. Hazır değilse kurulum Basler olmadan sürer. |
 | Hikrobot kamera | Kullanılamaz; sürücüsü pakette yoktur ve betik onu bağlamaz. |
 
-> **Üretim (NÖBET) yalnız Basler GigE kamerayla çalışır.** Bu yüzden bu paketle, lisansınız olsa bile gerçek üretim başlatılamaz. Tasarım ve deneme çalışır. Üretim hattı için destek@colban.com.tr adresine yazın.
+> **Üretim (NÖBET) yalnız Basler GigE kamerayla çalışır** ve ticari lisans ister. Basler sürücüsü benzetim kamerasıyla denendi; gerçek kamerayla donanım kabul testi henüz yapılmadı. Üretim hattında kullanmadan önce destek@colban.com.tr adresine yazın ve ÇOLBAN ile kabul testi yapın.
+
+### Basler kamerayı hazırlama
+
+Basler dosyaları Basler'in lisans koşullarına bağlıdır; bu yüzden pakette yoktur ve betik onları indirmez. Bu adımları kurulumdan sonra bir kez uygulayın. Yaklaşık 7 GB boş yer gerekir.
+
+1. Şu iki dosyayı indirin. Yalnız bu sürümler kabul edilir. Arşivi açmayın.
+   - `pylon_linux-x86_64_26092.tar.gz` (pylon 26.09.2, Linux x86 64 bit, yaklaşık 1,4 GB): [baslerweb.com](https://www.baslerweb.com) sitesindeki yazılım indirme bölümünden. Dosya adında `x86_64` yazmalıdır; `aarch64` dosyası bu bilgisayarlar için değildir.
+   - `pypylon-26.9-cp39-abi3-manylinux_2_31_x86_64.whl` (yaklaşık 88 MB): Basler'in [pypylon 26.9 sayfasından](https://pypi.org/project/pypylon/26.9/#files).
+2. Basler'in lisans koşullarını okuyun. Metin arşivin içinde `Licenses/License.txt` dosyasındadır:
+
+   ```bash
+   tar -xOzf ~/pylon_linux-x86_64_26092.tar.gz Licenses/License.txt | less
+   ```
+
+3. Koşulları kabul ediyorsanız paket klasöründe şu komutu çalıştırın. `--accept-vendor-terms` koşulları kabul ettiğinizi bildirir; bu seçenek olmadan hazırlık yapılmaz. Dosyalar başka yerdeyse yolları değiştirin (Windows'un İndirilenler klasörü Ubuntu'da `/mnt/c/Users/KULLANICI/Downloads` olarak görünür).
+
+   ```bash
+   cd ~/hezarfen/hezarfen-musteri-*/
+   sudo python3 -I -B installer/pylon.py --stage \
+     --archive ~/pylon_linux-x86_64_26092.tar.gz \
+     --wheel ~/pypylon-26.9-cp39-abi3-manylinux_2_31_x86_64.whl \
+     --accept-vendor-terms
+   ```
+
+   Komut iki dosyanın özetini doğrular ve sürücüyü `/opt/pylon` klasörüne hazırlar. Yavaş diskte uzun sürebilir; bitmesini bekleyin. Sonunda `Pylon hazırlığı doğrulandı; ...` yazar.
+4. [4.1'deki](#41-tek-komutla-kurulum-önerilen) kurulum komutunu yeniden çalıştırın. `BİLGİ: Basler pylon bağlandı.` satırını görmelisiniz.
+5. Uygulamada **Ayarlar → Kameralar → Kameraları bul** ile kamerayı seçin.
+
+Windows + WSL2'de GigE kamera bağlantısı denenmedi; Basler kamera için Ubuntu 24.04 kurulu bir bilgisayar kullanın.
 
 ## 5. Uygulamayı ilk açma ve yönetici hesabı
 
@@ -187,7 +216,7 @@ Deneme sırasında makineye veya PLC'ye hiçbir sinyal gönderilmez.
 
 ## 7. Lisans
 
-Lisans dosyası yüklenmemiş kurulum **30 günlük denemeyle** çalışır. Kalan gün üst çubukta görünür. Deneme günde en az bir kez internetten onay alır; süre dolunca ya da onay alınamayınca uygulamanın tamamı kapanır ve **Lisans gerekli** ekranı açılır. Yeniden kurmak süreyi uzatmaz. Denemede canlı üretim (**NÖBET**) başlatılamaz, PLC'ye yazılmaz ve rapor hazırlanamaz; bunun için ticari lisans gerekir. Ticari lisans da bu paketteki Basler sınırını kaldırmaz ([ayrıntı](#kamera-ve-ekran-kartı)). Ayrıntılar: [LISANS.md](LISANS.md).
+Lisans dosyası yüklenmemiş kurulum **30 günlük denemeyle** çalışır. Kalan gün üst çubukta görünür. Deneme günde en az bir kez internetten onay alır; süre dolunca ya da onay alınamayınca uygulamanın tamamı kapanır ve **Lisans gerekli** ekranı açılır. Yeniden kurmak süreyi uzatmaz. Denemede canlı üretim (**NÖBET**) başlatılamaz, PLC'ye yazılmaz ve rapor hazırlanamaz; bunun için ticari lisans gerekir. Üretim için ayrıca [hazırlanmış bir Basler kamera](#basler-kamerayı-hazırlama) gerekir. Ayrıntılar: [LISANS.md](LISANS.md).
 
 1. Yönetici hesabıyla **Yönetim → Lisans** bölümünü açın. Uygulama kapandıysa **Lisans gerekli** ekranında yönetici hesabıyla giriş yapın; aynı düğmeler oradadır.
 2. **Lisans isteğini indir**'e basın. İnen `hezarfen-lisans-istegi-….json` dosyası yalnız bu bilgisayarı tanıtır; parola veya proje bilgisi içermez. (İnmezse **Parmak izini kopyala** ile kopyalanan metni kullanın.)
@@ -297,7 +326,8 @@ Kurulum klasörü hiçbir seçenekle silinmez. Yer açmak için kendiniz silebil
 | `HATA: ... içinde birden fazla sürüm klasörü var ...` | Kullanmadığınız `hezarfen-musteri-...` klasörünü başka bir yere taşıyın; `yedek` klasörüne dokunmayın. |
 | `BİLGİ: USB kamera bulunamadı; ...` | Kamera kullanmayacaksanız bir şey yapmayın. Kullanacaksanız kamerayı takın, `ls /dev/video*` ile Ubuntu'da göründüğünü kontrol edin ve komutu yeniden çalıştırın. |
 | `UYARI: Uygulamanın /dev/video... kamerasını açma yetkisi yok. ...` | Satırdaki `sudo` komutlarını, ardından kurulum komutunu çalıştırın. |
-| `BİLGİ: Basler kamera kullanılamıyor; ...` | 1.1.0 paketinde beklenen durumdur; kurulum sürer ([ayrıntı](#kamera-ve-ekran-kartı)). |
+| `BİLGİ: Basler kamera kullanılamıyor; ...` | Basler kullanmayacaksanız bir şey yapmayın; kurulum sürer. Kullanacaksanız [Basler kamerayı hazırlama](#basler-kamerayı-hazırlama) adımlarını uygulayın. |
+| `Pylon arşivi: SHA-256 değeri ... uyuşmuyor` ya da `pypylon wheel dosyası: SHA-256 değeri ... uyuşmuyor` | İndirilen dosya eksik ya da başka bir sürüm. Dosya adını [adımlardakiyle](#basler-kamerayı-hazırlama) karşılaştırıp dosyayı yeniden indirin. |
 | `HATA: OpenSSL bulunamadı; ...` | `sudo apt install openssl` sonrası kurulumu yeniden çalıştırın. |
 | `HATA: Paket imzası doğrulanamadı (...). ...` | Kurulu uygulama ve verileriniz değişmedi. Aynı komutu yeniden çalıştırın; paket baştan iner. Sürerse satırı destek@colban.com.tr adresine gönderin. |
 | `HATA: Paket imzası doğrulanamadı; ...` / `HATA: Bu paket imzalanmadan hazırlanmış; ...` | Paketi yalnız bu deponun Sürümler sayfasından yeniden indirin. Sürerse destek@colban.com.tr adresine yazın. |

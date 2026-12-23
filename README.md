@@ -72,7 +72,7 @@ Tasarım ekranında 70 araç vardır. 36 görüntü işleme, 19 bulma ve ölçme
 
 | Kamera türü | Nasıl bağlanır | Tasarım ve deneme | Üretim (NÖBET) | Not |
 | --- | --- | --- | --- | --- |
-| **Basler GigE Vision** endüstriyel kamera | Ethernet (GigE), Basler pylon sürücüsüyle | ✅ | ✅ | Üretimde bu sürümde desteklenen tek kamera budur. Donanım tetiği (FrameStart) ve tetik sayacı kullanılır. **Bu sayfadaki 1.1.0 kurulum paketinde Basler sürücüsü yoktur ve paket Basler kamerayı henüz açamaz;** aşağıdaki nota bakın. |
+| **Basler GigE Vision** endüstriyel kamera | Ethernet (GigE), Basler pylon sürücüsüyle | ✅ | ✅ | Üretimde bu sürümde desteklenen tek kamera budur. Donanım tetiği (FrameStart) ve tetik sayacı kullanılır. Basler sürücüsü pakette yoktur; Basler'den indirip bir kez hazırlarsınız (aşağıdaki nota bakın). Gerçek kamerayla donanım kabul testi henüz yapılmadı. |
 | **Hikrobot** endüstriyel kamera (GigE / USB3) | Hikrobot MVS sürücüsüyle | ✅ | — | MVS sürücüsü gerekir. Sürücü bu sayfadaki pakette yoktur ve kurulum betiği onu bağlamaz; bu paketle çalışmaz. |
 | **USB kamera (UVC)**: web kamerası, USB mikroskop vb. | Bilgisayara USB ile takılı, ör. `/dev/video0` | ✅ | — | Kamerayı kurulumdan önce takın; kurulum betiği uygulamaya bağlar. **Kameraları bul** düğmesi listeler. |
 | **IP / ağ kamerası (RTSP)**: güvenlik kameraları, çoğu IP kamera | Ağ üzerinden `rtsp://` adresiyle | ✅ | — | **Kamerayı bul** düğmesi adresi arar; adresi elle de yazabilirsiniz. Kullanıcı adı ve parola projeye kaydedilmez. |
@@ -87,7 +87,7 @@ Tasarım ekranında 70 araç vardır. 36 görüntü işleme, 19 bulma ve ölçme
 > - **Video dosyası ve ağ kamerası (RTSP):** Ek bir işlem gerekmez.
 > - **USB kamera:** Kurulum betiği, Ubuntu'nun gördüğü kameraları (`/dev/video*`) uygulamaya bağlar. Kamera takar ya da çıkarırsanız kurulum komutunu yeniden çalıştırın. Windows + WSL2'de Windows'a takılan USB kamera Ubuntu'da kendiliğinden görünmez.
 > - **NVIDIA ekran kartı:** Sürücü ve NVIDIA Container Toolkit çalışıyorsa kart bağlanır; yoksa uygulama işlemciyle çalışır.
-> - **Basler:** Basler dosyaları 1.1.0 paketinde yoktur. Paketteki doğrulama kaydı henüz tamamlanmadığı için betik, Basler'in sitesinden indirdiğiniz dosyaları da kabul etmez. **Üretim (NÖBET) yalnız Basler kamerayla çalıştığından bu paketle gerçek üretim başlatılamaz.** Kurulum sürer, tasarım ve deneme çalışır.
+> - **Basler:** Basler dosyaları pakette yoktur ve betik onları indirmez. İki dosyayı Basler'den indirir, tek komutla hazırlar ve kurulum komutunu yeniden çalıştırırsınız ([adımlar](docs/KURULUM.md#basler-kamerayı-hazırlama)). Hazırlamazsanız kurulum sürer, tasarım ve deneme çalışır. **Üretim (NÖBET) yalnız Basler kamerayla çalışır.** Basler sürücüsü benzetim kamerasıyla denendi, gerçek kamerayla donanım kabul testi henüz yapılmadı; ÇOLBAN ile kabul testi yapmadan üretimde kullanmayın.
 >
 > Üretim hattı kurmadan ya da Basler/Hikrobot kamera almadan önce [destek@colban.com.tr](mailto:destek@colban.com.tr) adresine yazın. Ayrıntı: [docs/KURULUM.md → Kamera ve ekran kartı](docs/KURULUM.md#kamera-ve-ekran-kartı).
 
@@ -149,7 +149,7 @@ Raporlar Pro pakette açıktır. 30 günlük denemede çıkış izni kapalı old
 
 | Konu | Destek |
 | --- | --- |
-| Üretimde (NÖBET) kamera | Basler GigE. Bu sayfadaki 1.1.0 paketi Basler dosyalarını henüz kabul etmez ([ayrıntı](#hangi-kameralar-bağlanabilir)). |
+| Üretimde (NÖBET) kamera | Basler GigE. Sürücüyü Basler'den indirip hazırlarsınız ([adımlar](docs/KURULUM.md#basler-kamerayı-hazırlama)). Gerçek kamerayla kabul testi henüz yapılmadı. |
 | Üretimde (NÖBET) PLC | Mitsubishi FX5U, SLMP 3E (ikili). Modbus TCP, Siemens S7 ve Beckhoff TwinCAT (ADS) de seçilebilir; bu üçü yalnız benzetim ortamında denendi, gerçek PLC ile denenmedi. ÇOLBAN ile kabul testi yapmadan üretimde kullanmayın. |
 | Tasarım ve denemede kaynak | Kayıtlı video, Basler, Hikrobot, USB (UVC) ve RTSP kameralar (ayrıntı: [Hangi kameralar bağlanabilir?](#hangi-kameralar-bağlanabilir)) |
 | Üretimde karar kaynağı | **Bölge sayma kuralı** (gri tonlama → eşik → kontur sayımı → karşılaştırma → OK/NG) ya da kaydettiğiniz **Açık tasarım akışı** |
@@ -266,7 +266,7 @@ Lisans dosyası olmadan kurulan uygulama 30 günlük denemeyle çalışır; ayr�
 - **Ne gönderilir?** Bilgisayar kimliğinin geri çevrilemeyen özeti, tek kullanımlık rastgele bir sayı, ürün adı ve sürüm numarası. Proje, görüntü, kullanıcı adı ve parola gönderilmez.
 
 **2. Üretimde kullanın: ticari lisans.**
-Ticari lisans, programın kurulu olduğu tek bir bilgisayarda (istasyonda) canlı üretimi açar. Üretim için ayrıca desteklenen bir kamera gerekir; bu sayfadaki 1.1.0 paketi Basler kamerayı henüz açamaz ([ayrıntı](#hangi-kameralar-bağlanabilir)). Geçerli lisans yüklü bilgisayar internete bağlanmak zorunda değildir. Birden fazla istasyon için her bilgisayara ayrı lisans gerekir. Fiyat ve koşullar satış sözleşmesinde belirlenir.
+Ticari lisans, programın kurulu olduğu tek bir bilgisayarda (istasyonda) canlı üretimi açar. Üretim için ayrıca desteklenen bir kamera gerekir; bu sürümde Basler GigE kullanılır ve sürücüsünü siz hazırlarsınız ([ayrıntı](#hangi-kameralar-bağlanabilir)). Geçerli lisans yüklü bilgisayar internete bağlanmak zorunda değildir. Birden fazla istasyon için her bilgisayara ayrı lisans gerekir. Fiyat ve koşullar satış sözleşmesinde belirlenir.
 
 | Paket | Kapsam |
 | --- | --- |

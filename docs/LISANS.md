@@ -21,7 +21,7 @@ Lisans dosyası olmadan kurulan uygulama 30 günlük denemeyle çalışır; ayr�
 - **Bitiş:** 30 gün dolunca ya da günlük onay alınamayınca uygulamanın tamamı kapanır ve **Lisans gerekli** ekranı açılır. Projeleriniz ve verileriniz **silinmez**. Onay sorunu bağlantı gelince düzelir; süre dolduysa lisans yüklemeniz gerekir.
 
 **2. Üretimde kullanın: ticari lisans.**
-Ticari lisans, programın kurulu olduğu tek bir bilgisayarda (istasyonda) canlı üretimi açar. Üretim yalnız Basler GigE kamerayla çalışır; herkese açık 1.1.0 kurulum paketi Basler kamerayı henüz açamadığından, üretim için lisans almadan önce ÇOLBAN destek ile görüşün. Geçerli lisans yüklü bilgisayar internete bağlanmak zorunda değildir. Birden fazla istasyon için her bilgisayara ayrı lisans gerekir. Fiyat ve koşullar satış sözleşmesinde belirlenir.
+Ticari lisans, programın kurulu olduğu tek bir bilgisayarda (istasyonda) canlı üretimi açar. Üretim yalnız Basler GigE kamerayla çalışır; sürücüsünü Basler'den indirip [siz hazırlarsınız](KURULUM.md#basler-kamerayı-hazırlama). Gerçek kamerayla donanım kabul testi henüz yapılmadı; üretim için lisans almadan önce ÇOLBAN destek ile görüşün. Geçerli lisans yüklü bilgisayar internete bağlanmak zorunda değildir. Birden fazla istasyon için her bilgisayara ayrı lisans gerekir. Fiyat ve koşullar satış sözleşmesinde belirlenir.
 
 | | Standart | Pro |
 |---|---|---|
@@ -70,7 +70,7 @@ HEZARFEN, açık kaynak ve ticari üçüncü taraf bileşenler içerir. Bildirim
 | LGPL kütüphaneleri | asyncua (OPC UA), GNU C kütüphanesi, GLib, GStreamer | Bu kütüphaneleri değiştirme ve yeniden bağlama hakkınız saklıdır; kaynak kodlarını ÇOLBAN'dan isteyebilirsiniz (aşağıda) |
 | Zayıf copyleft (MPL-2.0) | certifi, ml-dtypes | Değiştirilmeden dağıtılır; kaynakları üreticilerinin sitesindedir |
 | NVIDIA | CUDA, cuDNN, TensorRT çalışma kütüphaneleri | Yalnız HEZARFEN'in bir parçası olarak kullanılabilir; ayrı dağıtılamaz. NVIDIA'nın lisans koşulları geçerlidir |
-| Basler | pylon / pypylon (Basler kameralar için) | Pakette **yoktur**; Basler'in lisans koşulları geçerlidir. Herkese açık 1.1.0 paketi, Basler'in sitesinden indirilen dosyaları henüz kabul etmez ([ayrıntı](KURULUM.md#kamera-ve-ekran-kartı)) |
+| Basler | pylon / pypylon (Basler kameralar için) | Pakette **yoktur**; Basler'in lisans koşulları geçerlidir. Dosyaları Basler'den siz indirir, koşulları kabul edip hazırlarsınız ([adımlar](KURULUM.md#basler-kamerayı-hazırlama)) |
 
 ### Kaynak kodu teklifi
 

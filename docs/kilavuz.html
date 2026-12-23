@@ -117,10 +117,23 @@ sudo usermod -aG docker $USER</pre></li>
 <tr><td>Ağ kamerası (RTSP)</td><td>Tasarım ve denemede çalışır. Kurulumda bir işlem gerekmez; kamerayı uygulamadan eklersiniz.</td></tr>
 <tr><td>USB kamera (UVC)</td><td>Tasarım ve denemede çalışır. Kamerayı kurulumdan önce takın. Betik, Ubuntu'nun gördüğü kameraları bağlar; <code>ls /dev/video*</code> ile bakabilirsiniz. Windows'a takılan kamera, Windows içindeki Ubuntu'da kendiliğinden görünmez.</td></tr>
 <tr><td>NVIDIA ekran kartı</td><td>NVIDIA sürücüsü ve NVIDIA Container Toolkit çalışıyorsa bağlanır. Yoksa uygulama işlemciyle çalışır.</td></tr>
-<tr><td>Basler GigE kamera</td><td><b>Bu pakette kullanılamaz.</b> Basler dosyaları pakette yoktur. Paketteki doğrulama kaydı henüz tamamlanmadığı için betik, Basler'in sitesinden indirdiğiniz dosyaları da kabul etmez. “Pylon sabitleme kaydı eksik ya da geçersiz…” satırı bunu bildirir; kurulum sürer.</td></tr>
+<tr><td>Basler GigE kamera</td><td>Tasarımda, denemede ve üretimde kullanılır. Sürücü pakette yoktur; aşağıdaki <b>Basler kamerayı hazırlama</b> adımlarını bir kez uygulayın. Hazır değilse kurulum Basler olmadan sürer.</td></tr>
 <tr><td>Hikrobot kamera</td><td>Bu pakette kullanılamaz; sürücüsü pakette yoktur ve betik onu bağlamaz.</td></tr>
 </table>
-<div class="warn"><b>Üretim ekranı (NÖBET) yalnız Basler GigE kamerayla çalışır.</b> Bu yüzden 1.1.0 paketiyle, lisansınız olsa bile gerçek üretim başlatılamaz; tasarım ve deneme çalışır. Üretim hattı kurmadan, kamera ya da lisans almadan önce <b>destek@colban.com.tr</b> adresine yazın.</div>
+<div class="warn"><b>Üretim ekranı (NÖBET) yalnız Basler GigE kamerayla çalışır.</b> Üretim ticari lisans da ister. Basler sürücüsü benzetim kamerasıyla denendi; gerçek kamerayla donanım kabul testi henüz yapılmadı. Üretim hattında kullanmadan önce <b>destek@colban.com.tr</b> adresine yazın ve ÇOLBAN ile kabul testi yapın.</div>
+<h3>Basler kamerayı hazırlama</h3>
+<p>Basler dosyaları Basler'in lisans koşullarına bağlıdır; bu yüzden pakette yoktur ve betik onları indirmez. Bu adımları kurulumdan sonra bir kez uygulayın. Yaklaşık 7 GB boş yer gerekir.</p>
+<ol class="steps">
+<li>Şu iki dosyayı indirin. Yalnız bu sürümler kabul edilir. Arşivi açmayın.<br><code>pylon_linux-x86_64_26092.tar.gz</code> (yaklaşık 1,4 GB): <b>baslerweb.com</b> sitesindeki yazılım indirme bölümünden.<br><code>pypylon-26.9-cp39-abi3-manylinux_2_31_x86_64.whl</code> (yaklaşık 88 MB): Basler'in <b>pypi.org/project/pypylon/26.9</b> sayfasındaki dosyalardan.</li>
+<li>Basler'in lisans koşullarını okuyun (çıkmak için <b>q</b>):<pre>tar -xOzf ~/pylon_linux-x86_64_26092.tar.gz Licenses/License.txt | less</pre></li>
+<li>Koşulları kabul ediyorsanız şu komutları çalıştırın. Dosyalar başka yerdeyse yolları değiştirin. <code>--accept-vendor-terms</code> koşulları kabul ettiğinizi bildirir.<pre>cd ~/hezarfen/hezarfen-musteri-*/
+sudo python3 -I -B installer/pylon.py --stage \
+  --archive ~/pylon_linux-x86_64_26092.tar.gz \
+  --wheel ~/pypylon-26.9-cp39-abi3-manylinux_2_31_x86_64.whl \
+  --accept-vendor-terms</pre>Yavaş diskte uzun sürebilir; bitmesini bekleyin. Sonunda <code>Pylon hazırlığı doğrulandı; ...</code> yazar.</li>
+<li>4. bölümdeki kurulum komutunu yeniden çalıştırın. <code>BİLGİ: Basler pylon bağlandı.</code> satırını görmelisiniz.</li>
+</ol>
+<div class="note">Windows + WSL2'de GigE kamera bağlantısı denenmedi; Basler kamera için Ubuntu 24.04 kurulu bir bilgisayar kullanın.</div>
 <div class="note"><b>Donanım değişirse</b> (kamera takma, çıkarma, ekran kartı sürücüsü kurma) 4. bölümdeki kurulum komutunu yeniden çalıştırın. Bağlı USB kamera takılı değilken bilgisayar yeniden başlarsa uygulama açılmayabilir; o zaman da aynı komutu çalıştırın.</div>
 
 <h2 class="pb">6. İnternetsiz bilgisayara kurulum (isteğe bağlı)</h2>
@@ -175,7 +188,7 @@ sh demo-kur.sh 8080</pre>Başka bir sürüm indirdiyseniz komutlardaki adı indi
 <tr><td>Bitince</td><td>30 gün dolunca ya da günlük onay alınamayınca uygulamanın tamamı kapanır ve <b>Lisans gerekli</b> ekranı açılır. Projeleriniz silinmez. Onay sorunu bağlantı gelince düzelir; süre dolduysa lisans gerekir.</td></tr>
 </table>
 <h3>Ticari lisans</h3>
-<p>Ticari lisans, tek bir bilgisayarda (istasyonda) canlı üretimi açar ve internet istemez. Üretim için ayrıca desteklenen bir kamera gerekir; bu paketteki Basler sınırı için 5. bölüme bakın.</p>
+<p>Ticari lisans, tek bir bilgisayarda (istasyonda) canlı üretimi açar ve internet istemez. Üretim için ayrıca Basler GigE kamera gerekir; hazırlığı 5. bölümdedir.</p>
 <table>
 <tr><th style="width:24%">Paket</th><th>Kapsam</th></tr>
 <tr><td>Standart</td><td>2 kamera hakkı, üretim ekranı (NÖBET) ve PLC'ye yazma</td></tr>
@@ -253,7 +266,7 @@ sh demo-kur.sh 8080</pre>Başka bir sürüm indirdiyseniz komutlardaki adı indi
 <tr><td><code>HATA: Yedek için yer yok</code></td><td>Satırda yazan kadar yer açıp yükseltme komutunu yeniden çalıştırın. Kurulu sürüm değişmedi.</td></tr>
 <tr><td><code>HATA: Yarıda kalmış bir yükseltme var</code></td><td>Satırda yazan yükseltme komutunu çalıştırın.</td></tr>
 <tr><td><code>HATA: Paket imzası doğrulanamadı</code></td><td>Paketi yalnız github.com/colban/hezarfen Releases sayfasından yeniden indirin. Sürerse ÇOLBAN'a bildirin.</td></tr>
-<tr><td><code>BİLGİ: Basler kamera kullanılamıyor</code></td><td>1.1.0 paketinde beklenen durumdur; kurulum sürer (5. bölüm).</td></tr>
+<tr><td><code>BİLGİ: Basler kamera kullanılamıyor</code></td><td>Basler kullanmayacaksanız bir şey yapmayın; kurulum sürer. Kullanacaksanız 5. bölümdeki hazırlık adımlarını uygulayın.</td></tr>
 <tr><td>Yönetici parolası unutuldu</td><td>ÇOLBAN destekle iletişime geçin: <b>destek@colban.com.tr</b></td></tr>
 </table>
 <p>Ekranda gördüğünüz her uyarı Türkçe olarak ne yapılacağını söyler. Çözülmeyen bir durumda uyarının metnini <b>destek@colban.com.tr</b> adresine iletin (parola, lisans dosyası ya da müşteri görüntüsü göndermeyin). Ayrıntılı bilgi: <b>www.colban.com.tr</b> · <b>github.com/colban/hezarfen</b></p>
