@@ -80,6 +80,11 @@ fi
 (cd "$cikti_dir" && sha256sum "$basename_paket".part-* > PARTS.sha256)
 printf '%s\n' "$basename_paket" > "$cikti_dir/SURUM"
 
+# Anahtar yazılmadan yayımlanan kur.sh, paketin yayıncısını doğrulayamaz.
+if grep -q "^PAKET_ACIK_ANAHTAR='@@" "$(dirname "${BASH_SOURCE[0]}")/../kur.sh"; then
+    echo "UYARI: kur.sh içindeki PAKET_ACIK_ANAHTAR boş. Yayından önce paketi imzalayan anahtarın açık yarısını yazıp kur.sh'ı ana dala gönderin; yoksa kur.sh yeniden imzalanmış sahte paketi ayırt edemez." >&2
+fi
+
 echo "Yayın dosyaları hazır: $cikti_dir"
 echo ""
 echo "Aşağıdaki komutu elle çalıştırın (bu betik gh komutunu ÇALIŞTIRMAZ):"

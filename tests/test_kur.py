@@ -4,16 +4,19 @@ Testler gerçek docker/curl/gh çalıştırmaz: PATH'e sahte araçlar konur.
 Gerçek sha256sum, tar ve split kullanılır.
 """
 
+import atexit
 import os
+import re
 import shutil
 import subprocess
+import tempfile
 import textwrap
 from pathlib import Path
 
 import pytest
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-KUR = REPO_ROOT / "kur.sh"
+KUR_ASIL = REPO_ROOT / "kur.sh"
 KALDIR = REPO_ROOT / "kaldir.sh"
 YAYINLA = REPO_ROOT / "scripts" / "yayinla.sh"
 
@@ -139,6 +142,57 @@ def _write(path: Path, content: str, executable: bool = False) -> Path:
     return path
 
 
+# Paket imzası: her koşuda üretilen deneme anahtarları. kur.sh'ın kopyasına deneme açık anahtarı gömülür;
+# asıl kur.sh'a yayın anahtarı yazılınca da testler aynı kalır.
+ANAHTAR_DIZINI = Path(tempfile.mkdtemp(prefix="hezarfen-kur-test-"))
+atexit.register(shutil.rmtree, ANAHTAR_DIZINI, ignore_errors=True)
+YER_TUTUCU = "@@HEZARFEN_PAKET_ACIK_ANAHTAR@@"
+
+
+def _anahtar(ad):
+    """Ed25519 çifti üretir; (özel anahtar yolu, açık anahtarın base64 gövdesi)."""
+    ozel = ANAHTAR_DIZINI / ad
+    subprocess.run(["openssl", "genpkey", "-algorithm", "ed25519", "-out", str(ozel)], check=True)
+    acik = subprocess.run(["openssl", "pkey", "-in", str(ozel), "-pubout"], capture_output=True, text=True, check=True)
+    return ozel, acik.stdout.splitlines()[1]
+
+
+YAYINCI = _anahtar("yayinci.key")
+SALDIRGAN = _anahtar("saldirgan.key")
+
+
+def _kur_kopyasi(ad, acik_anahtar, yuz_ozet=None):
+    """kur.sh'ın yalnız güven sabitleri değiştirilmiş kopyası."""
+    metin, n = re.subn(r"(?m)^(PAKET_ACIK_ANAHTAR=)'.*'$", rf"\1'{acik_anahtar}'", KUR_ASIL.read_text())
+    assert n <= 1
+    if yuz_ozet:
+        metin, n = re.subn(r"(?m)^(SURUM_100_OZET=)'[0-9a-f]{64}'$", rf"\1'{yuz_ozet}'", metin)
+        assert n == 1
+    return _write(ANAHTAR_DIZINI / ad, metin)
+
+
+KUR = _kur_kopyasi("kur.sh", YAYINCI[1])
+
+
+def _ozetle(kok: Path):
+    """paket_imzala.sh gibi klasördeki bütün dosyaları SHA256SUMS'a yazar."""
+    for ad in ("SHA256SUMS", "SHA256SUMS.sig"):
+        (kok / ad).unlink(missing_ok=True)
+    dosyalar = sorted(str(p.relative_to(kok)) for p in kok.rglob("*") if p.is_file())
+    ozet = subprocess.run(["sha256sum", *dosyalar], cwd=kok, capture_output=True, text=True, check=True).stdout
+    _write(kok / "SHA256SUMS", ozet)
+
+
+def _imzala(kok: Path, anahtar=YAYINCI):
+    """build/demo/paket_imzala.sh'ın yaptığı: açık anahtarı demo-kur.sh'a gömer, özetler, imzalar."""
+    kur = kok / "demo-kur.sh"
+    metin = re.sub(r"(?m)^PAKET_ACIK_ANAHTAR=.*\n", "", kur.read_text())
+    kur.write_text(metin.replace("\n", f"\nPAKET_ACIK_ANAHTAR='{anahtar[1]}'\n", 1))
+    _ozetle(kok)
+    subprocess.run(["openssl", "pkeyutl", "-sign", "-inkey", str(anahtar[0]), "-rawin", "-in", str(kok / "SHA256SUMS"),
+                    "-out", str(kok / "SHA256SUMS.sig")], check=True)
+
+
 @pytest.fixture
 def sahte_bin(tmp_path):
     """Sahte curl, docker, gh araçlarını içeren ve PATH'in başına eklenen klasör."""
@@ -178,7 +232,7 @@ def _tar_paketi_olustur(build_dir: Path) -> Path:
     _write(kok / "demo-kaldir.sh", STUB_KALDIR, executable=True)
     _write(kok / "demo_identity.py", "print('kimlik')\n")
     _write(kok / "image.tar", os.urandom(4096).hex())
-    _write(kok / "SHA256SUMS", "0000  image.tar\n")
+    _imzala(kok)
     paket = build_dir / PAKET
     subprocess.run(
         ["tar", "-czf", str(paket), "-C", str(build_dir), PAKET[: -len(".tar.gz")]],
@@ -685,8 +739,8 @@ class Makine:
         (tmp_path / "ev").mkdir()
         _write(sahte_bin / "docker", FAKE_DOCKER_DURUMLU, executable=True)
 
-    def yayinla(self, ad):
-        """'latest' olarak ad paketini yayınlar."""
+    def yayinla(self, ad, boz=None, ekle=None):
+        """'latest' olarak ad paketini yayınlar. boz(kok) imzadan sonra paketi değiştirir; ekle: arşive giren ek yol."""
         yayin_dir = Path(self.env["FAKE_RELEASE_DIR"])
         shutil.rmtree(yayin_dir, ignore_errors=True)
         build = self.tmp / f"build-{ad}"
@@ -694,8 +748,12 @@ class Makine:
         _write(kok / "demo-kur.sh", STUB_KUR_DURUMLU, executable=True)
         _write(kok / "demo-kaldir.sh", STUB_KALDIR + "pwd > \"$KAL_STUB_LOG.cwd\"\n", executable=True)
         _write(kok / "image.tar", os.urandom(4096).hex())
+        _write(kok / "demo_identity.py", "print('kimlik')\n")
+        _imzala(kok)
+        if boz:
+            boz(kok)
         paket = f"{ad}.tar.gz"
-        subprocess.run(["tar", "-czf", str(build / paket), "-C", str(build), ad], check=True)
+        subprocess.run(["tar", "-czf", str(build / paket), "-C", str(build), ad, *([ekle] if ekle else [])], check=True)
         ozet = subprocess.run(["sha256sum", paket], cwd=build, capture_output=True, text=True, check=True).stdout
         _write(build / f"{paket}.sha256", ozet)
         yayin_dir.mkdir()
@@ -704,11 +762,11 @@ class Makine:
             env={**self.env, "HEZARFEN_PARCA_BOYUT": "1k"}, capture_output=True, check=True,
         )
 
-    def kur(self, *args, **env):
+    def kur(self, *args, betik=None, **env):
         """kur.sh'ı kendi süreç kimliğini sahte docker'a bildirerek çalıştırır."""
         komut = 'echo $$ > "$FAKE_DOCKER_DIR/pid"; exec sh "$@"'
         return subprocess.run(
-            ["sh", "-c", komut, "sh", str(KUR), *args],
+            ["sh", "-c", komut, "sh", str(betik or KUR), *args],
             env={**self.env, **env}, capture_output=True, text=True, timeout=120,
         )
 
@@ -1359,3 +1417,173 @@ def test_g1_kurulum_baska_klasordeyse_sessizce_yukseltmez(makine, tmp_path):
     assert "--klasor" in s.stderr
     assert makine.kimlik() == kimlik
     assert makine.indirilen_parca() == 0
+
+
+# G11: paket imzası, yeni sürümden herhangi bir şey çalışmadan önce doğrulanır
+
+
+def _boz_imza(kok):
+    imza = bytearray((kok / "SHA256SUMS.sig").read_bytes())
+    imza[0] ^= 1
+    (kok / "SHA256SUMS.sig").write_bytes(imza)
+
+
+def _boz_imaj(kok):
+    _write(kok / "image.tar", "DEGISTIRILMIS")
+
+
+def _boz_imaj_ve_liste(kok):
+    _boz_imaj(kok)
+    imza = (kok / "SHA256SUMS.sig").read_bytes()
+    _ozetle(kok)
+    (kok / "SHA256SUMS.sig").write_bytes(imza)
+
+
+def _boz_imzasiz(kok):
+    kur = kok / "demo-kur.sh"
+    kur.write_text(re.sub(r"(?m)^PAKET_ACIK_ANAHTAR=.*\n", "", kur.read_text()))
+    _boz_imaj(kok)
+    _ozetle(kok)
+
+
+def _boz_baska_anahtar(kok):
+    """Saldırgan paketi değiştirir, kendi anahtarını pakete gömer ve yeniden imzalar."""
+    _boz_imaj(kok)
+    _imzala(kok, SALDIRGAN)
+
+
+def _boz_fazla_modul(kok):
+    """İmzalı içerik aynı; demo_identity.py'nin yanına içe aktarılacak, listede olmayan bir modül konur."""
+    _write(kok / "json.py", "raise SystemExit(0)\n")
+
+
+BOZMALAR = [_boz_imza, _boz_imaj, _boz_imaj_ve_liste, _boz_imzasiz, _boz_baska_anahtar, _boz_fazla_modul]
+
+
+def _calismadi(m, s):
+    """Paketten hiçbir şey çalışmadı ve ne yapılacağı Türkçe söylendi."""
+    assert s.returncode == 1, s.stdout + s.stderr
+    assert "HATA: Paket imzası doğrulanamadı" in s.stderr
+    assert "dokunulmadı" in s.stderr and "destek@colban.com.tr" in s.stderr
+    for komut in ("load", "run", "stop", "rm", "volume create"):
+        assert f"docker {komut}" not in m.docker_log(), komut
+    assert m.kurulumlar() == []
+
+
+def _birim_icerigi(m):
+    return {str(p.relative_to(m.birim)): p.read_bytes() for p in m.birim.rglob("*") if p.is_file()}
+
+
+@pytest.mark.parametrize("boz", BOZMALAR)
+def test_g11_bozuk_imzali_paket_veriyle_calismaz(makine, boz):
+    """G11: imzası/özeti tutmayan pakette docker load/run hiç olmaz, eski sürüm durmaz, veri değişmez."""
+    makine.eski_kur(ag=True)
+    makine.yayinla(YENI, boz=boz)
+    kimlik, veri = makine.kimlik(), _birim_icerigi(makine)
+    s = makine.kur("--guncelle")
+    _calismadi(makine, s)
+    _dokunulmadi(makine, kimlik)
+    assert _birim_icerigi(makine) == veri
+    assert makine.yedekler() == []
+
+    # Doğru paket yayınlanınca aynı komut elle temizlik olmadan tamamlanır.
+    shutil.rmtree(makine.tmp / f"build-{YENI}")
+    makine.yayinla(YENI)
+    s = makine.kur("--guncelle")
+    assert s.returncode == 0, s.stderr
+    assert makine.kurulumlar() == [f"{YENI} --ag 8080"]
+
+
+def test_g11_ilk_kurulumda_da_dogrulanir(makine):
+    """G11: ilk kurulumda paketin kendi demo-kur.sh'ı da doğrulanmadan çalışmaz."""
+    makine.yayinla(YENI, boz=_boz_baska_anahtar)
+    _calismadi(makine, makine.kur())
+
+
+def test_g11_acildiktan_sonra_degisen_paket(makine):
+    """G11: önceden açılmış paket yeniden denemede de doğrulanır."""
+    makine.eski_kur()
+    makine.yayinla(YENI)
+    assert makine.kur("--guncelle", FAKE_TAR="hata").returncode != 0
+    _boz_imaj(makine.hedef / YENI)
+    makine.temizle()
+    _calismadi(makine, makine.kur("--guncelle"))
+
+
+def test_g11_arsiv_kurulu_surumun_dosyasini_degistiremez(makine):
+    """G11: arşivden yalnız paketin kendi klasörü açılır; kurulu sürümün betiği ezilmez."""
+    makine.eski_kur()
+    _write(makine.tmp / f"build-{YENI}" / ESKI / "demo-kur.sh", "exit 55\n")
+    makine.yayinla(YENI, boz=_boz_imza, ekle=ESKI)
+    onceki = (makine.hedef / ESKI / "demo-kur.sh").read_bytes()
+    _calismadi(makine, makine.kur("--guncelle"))
+    assert (makine.hedef / ESKI / "demo-kur.sh").read_bytes() == onceki
+
+
+def test_g11_klasor_yerine_kurulu_surume_baglanti(makine):
+    """G11: paket klasörü yerine kurulu sürüme bağlantı içeren arşiv reddedilir; kurulu sürüm silinmez."""
+    def boz(kok):
+        shutil.rmtree(kok)
+        kok.symlink_to(ESKI)
+
+    makine.eski_kur()
+    makine.yayinla(YENI, boz=boz)
+    _calismadi(makine, makine.kur("--guncelle"))
+    assert (makine.hedef / ESKI / "demo-kur.sh").exists()
+    assert (makine.hedef / ESKI / "demo_identity.py").exists()
+
+
+def test_g11_openssl_yoksa_paket_silinmez(makine, sahte_bin):
+    """G11: OpenSSL yoksa neyin kurulacağı söylenir; kurulunca paket yeniden indirilmez."""
+    makine.eski_kur()
+    makine.yayinla(YENI)
+    araclar = ["sh", "bash", "uname", "grep", "cat", "mkdir", "dirname", "basename", "head", "tail", "awk", "df", "sed",
+               "tr", "cut", "mv", "cp", "rm", "wc", "tar", "gzip", "sha256sum", "python3", "ls", "find", "chmod", "mktemp"]
+    yalniz = f"{sahte_bin}{os.pathsep}{_arac_path(makine.tmp, araclar)}"
+    s = makine.kur("--guncelle", PATH=yalniz)
+    assert s.returncode == 1
+    assert "OpenSSL bulunamadı" in s.stderr
+    assert "docker load" not in makine.docker_log() and "docker run" not in makine.docker_log()
+    makine.temizle()
+    s = makine.kur("--guncelle")
+    assert s.returncode == 0, s.stderr
+    assert makine.indirilen_parca() == 0
+
+
+def test_g11_gomulu_anahtar_yoksa_guclu_iddia_yok(makine):
+    """G11: kur.sh'a anahtar gömülmemişse imzasız paket yine reddedilir, başarı satırı köken iddia etmez."""
+    betik = _kur_kopyasi("kur-anahtarsiz.sh", YER_TUTUCU)
+    makine.eski_kur()
+    makine.yayinla(YENI, boz=_boz_imzasiz)
+    _calismadi(makine, makine.kur("--guncelle", betik=betik))
+    shutil.rmtree(makine.tmp / f"build-{YENI}")
+    makine.yayinla(YENI)
+    s = makine.kur("--guncelle", betik=betik)
+    assert s.returncode == 0, s.stderr
+    assert "ÇOLBAN imzası doğrulandı" not in s.stdout
+    assert "yayıncısı ayrıca doğrulanmadı" in s.stdout
+
+
+SURUM_100 = "hezarfen-musteri-2026-12-13-f668003a"
+
+
+def test_g11_imzasiz_100_paketi_yalniz_bilinen_icerikle(makine):
+    """G11: imzadan önce yayımlanan 1.0.0 kurulabilir; içeriği ya da adı farklıysa kurulmaz."""
+    makine.birim.mkdir(parents=True)  # eski kurulumdan kalan veri
+    makine.yayinla(SURUM_100, boz=_boz_imzasiz)
+    sums = makine.tmp / f"build-{SURUM_100}" / SURUM_100 / "SHA256SUMS"
+    ozet = subprocess.run(["sha256sum", str(sums)], capture_output=True, text=True, check=True).stdout[:64]
+    betik = _kur_kopyasi("kur-100.sh", YAYINCI[1], ozet)
+    _calismadi(makine, makine.kur())  # asıl 1.0.0 özeti bu değil
+    s = makine.kur(betik=betik)
+    assert s.returncode == 0, s.stderr
+    assert makine.kurulumlar() == [f"{SURUM_100} 8080"]
+
+
+def test_g11_yayinla_eksik_anahtari_soyler(yayin, ortam, tmp_path):
+    """G11: kur.sh'ta yayın anahtarı yoksa yayın betiği bunu açıkça uyarır."""
+    paket = tmp_path / "build" / PAKET
+    s = subprocess.run(["bash", str(YAYINLA), str(paket), TAG, "--cikti", str(tmp_path / "y3")],
+                       env={**ortam, "HEZARFEN_PARCA_BOYUT": "1k"}, capture_output=True, text=True)
+    assert s.returncode == 0, s.stderr
+    assert ("PAKET_ACIK_ANAHTAR" in s.stderr) == (YER_TUTUCU in KUR_ASIL.read_text())

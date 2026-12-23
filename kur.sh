@@ -13,6 +13,13 @@ set -eu
 KUR_ADRES="https://raw.githubusercontent.com/colban/hezarfen/main/kur.sh"
 SURUM_ADRES="https://github.com/colban/hezarfen/releases"
 DESTEK="destek@colban.com.tr"
+# Paketleri imzalayan ÇOLBAN anahtarının açık yarısı (Ed25519, PEM'in base64 satırı). Yayından önce yazılır.
+# Yazılı değilse paketin kendi içindeki anahtar kullanılır: bu, bozulmayı ve eksik imzayı yakalar ama paketi
+# değiştirip kendi anahtarıyla yeniden imzalayan birini yakalamaz.
+PAKET_ACIK_ANAHTAR='@@HEZARFEN_PAKET_ACIK_ANAHTAR@@'
+# 1.0.0 paketi imzadan önce yayımlandı; yalnız bu ad ve bu SHA256SUMS özetiyle kabul edilir.
+SURUM_100='hezarfen-musteri-2026-12-13-f668003a'
+SURUM_100_OZET='3946e24f16b5fa7f48d254b1660262c5f2b211ca211a6f4ff02626c956b6486b'
 PAKET_DESEN='hezarfen-musteri-[0-9]{4}-[0-9]{2}-[0-9]{2}-[0-9a-f]{8}'
 
 usage() {
@@ -235,13 +242,67 @@ indir_ve_ac() {
     # Açma yarıda kalırsa "tamam" satırı yazılmaz; sonraki çalıştırma paketi yeniden açar.
     echo "Arşiv açılıyor ..."
     atomik_yaz "$ACILAN" "$YENI"
-    tar -xzf "$FULL_PKG" -C "$TARGET_FOLDER" \
+    # Yalnız paketin kendi klasörü açılır: henüz doğrulanmamış arşiv kurulu sürümün dosyalarını ezemez.
+    tar -xzf "$FULL_PKG" -C "$TARGET_FOLDER" "$YENI" \
         || error "Arşiv açılamadı: $PACKAGE_NAME. Disk alanını ve yazma iznini kontrol edip komutu yeniden çalıştırın."
     [ -f "$TARGET_FOLDER/$YENI/demo-kur.sh" ] \
         || error "Paketin içinde $YENI/demo-kur.sh bulunamadı. Yayıncıdan doğru paketi isteyin."
     atomik_yaz "$ACILAN" "$YENI" tamam
     rm -f "$FULL_PKG"
     echo "Kurulum paketi silindi (disk alanı kazanmak için)."
+}
+
+# --- Paket imzası ---
+
+# Reddedilen paketin betikleri silinir: çalıştırılamaz ve sonraki deneme paketi baştan indirir.
+imza_hatasi() {
+    find "$paket" ! -type d \( -name demo-kur.sh -o -name '*.py' -o -name '*.pyc' -o -name '*.so' \) \
+        -exec rm -f {} + 2>/dev/null || true
+    error "Paket imzası doğrulanamadı ($YENI: $1). Paket bozulmuş ya da değiştirilmiş olabilir; çalıştırılmadı. Kurulu uygulamaya ve verilere dokunulmadı. Komutu yeniden çalıştırın, paket baştan indirilir. Sorun sürerse $DESTEK adresine yazın."
+}
+
+ed25519_anahtari() {
+    printf '%s\n' "$1" | grep -Eq '^MCowBQYDK2VwAyEA[A-Za-z0-9+/]{43}=$'
+}
+
+# Açılmış YENI paketini, içinden herhangi bir şey (demo-kur.sh, imaj) çalışmadan önce doğrular.
+# demo-kur.sh aynı denetimi yineler; ama o betik paketin içindedir ve veri ön denetiminden sonra çalışır.
+paket_dogrula() {
+    paket="$TARGET_FOLDER/$YENI"
+    echo "Paketin imzası ve özetleri doğrulanıyor (birkaç dakika sürebilir) ..."
+    if [ -L "$paket" ]; then rm -f "$paket"; imza_hatasi "klasör yerine bağlantı var"; fi
+    [ -f "$paket/SHA256SUMS" ] || imza_hatasi "özet listesi yok"
+    if [ "$YENI" = "$SURUM_100" ] && [ "$(sha256sum < "$paket/SHA256SUMS" | cut -c1-64)" = "$SURUM_100_OZET" ]; then
+        sonuc="Paket, yayımlanan 1.0.0 paketiyle aynı."
+    else
+        command -v openssl >/dev/null 2>&1 \
+            || error "OpenSSL bulunamadı; paket imzası denetlenemiyor. Kurulu uygulamaya ve verilere dokunulmadı. Ubuntu'da 'sudo apt install openssl' ile kurup komutu yeniden çalıştırın."
+        [ -f "$paket/SHA256SUMS.sig" ] || imza_hatasi "imza yok"
+        if ed25519_anahtari "$PAKET_ACIK_ANAHTAR"; then
+            anahtar=$PAKET_ACIK_ANAHTAR
+            sonuc="Paketin ÇOLBAN imzası doğrulandı."
+        else
+            anahtar=$(sed -n "s/^PAKET_ACIK_ANAHTAR='\(.*\)'\$/\1/p" "$paket/demo-kur.sh")
+            ed25519_anahtari "$anahtar" || imza_hatasi "imza anahtarı yok"
+            sonuc="Paketin imzası ve özetleri birbirini tutuyor; yayıncısı ayrıca doğrulanmadı."
+        fi
+        printf '%s\n' '-----BEGIN PUBLIC KEY-----' "$anahtar" '-----END PUBLIC KEY-----' > "$WORK_DIR/imza-acik" \
+            || error "Dosya yazılamadı: $WORK_DIR/imza-acik. Disk alanını ve yazma iznini kontrol edip komutu yeniden çalıştırın."
+        openssl pkeyutl -verify -pubin -inkey "$WORK_DIR/imza-acik" -rawin -in "$paket/SHA256SUMS" \
+            -sigfile "$paket/SHA256SUMS.sig" >/dev/null 2>&1 || imza_hatasi "imza tutmuyor"
+        rm -f "$WORK_DIR/imza-acik"
+    fi
+    for dosya in image.tar demo-kur.sh demo_identity.py; do
+        grep -Eq "^[0-9a-f]{64}  $dosya\$" "$paket/SHA256SUMS" || imza_hatasi "$dosya özet listesinde yok"
+    done
+    (cd "$paket" && sha256sum -c --quiet SHA256SUMS >/dev/null 2>&1) || imza_hatasi "dosya özetleri tutmuyor"
+    # sha256sum listede olmayan dosyayı görmez; Python ise betiğin yanındaki json.py gibi bir dosyayı çalıştırır.
+    cut -c67- "$paket/SHA256SUMS" > "$WORK_DIR/imzali-dosyalar"
+    fazla=$(cd "$paket" && find . ! -type d \( -name '*.py' -o -name '*.pyc' -o -name '*.so' \) | sed 's|^\./||' \
+        | grep -Fxv -f "$WORK_DIR/imzali-dosyalar" || true)
+    rm -f "$WORK_DIR/imzali-dosyalar"
+    [ -z "$fazla" ] || imza_hatasi "listede olmayan dosya: $(printf '%s\n' "$fazla" | head -n 1)"
+    echo "$sonuc"
 }
 
 # --- Verilerin yeni sürümle denetimi ---
@@ -266,8 +327,8 @@ for tur, yol in kotu:
 sys.exit(1 if kotu else 0)
 '
 
-# Yeni sürümün imajı verileri salt okunur açar. Çalışan sürüm bu sırada durdurulmaz; tek bir kayıt
-# bile okunamazsa yükseltme başlamaz. Çalışan sürüm o an yazıyorsa okuma yanılabilir: üç kez denenir.
+# Yalnız paket_dogrula geçtikten sonra çağrılır. Yeni sürümün imajı verileri salt okunur açar.
+# Çalışan sürüm bu sırada durdurulmaz; tek bir kayıt bile okunamazsa yükseltme başlamaz. Çalışan sürüm o an yazıyorsa okuma yanılabilir: üç kez denenir.
 veri_denetle() {
     birim_oku
     if [ "$BIRIM_VAR" = 0 ]; then return 0; fi
@@ -607,7 +668,7 @@ if [ "$GUNCELLE" = 0 ] && [ -n "$KURULU" ]; then
         && surum_oku "$WORK_DIR/SURUM.yeni"; then
         if [ "$YENI" = "$KURULU" ]; then
             # İşareti olmayan klasörün eksiksiz açıldığı bilinmez; paket yeniden açılır.
-            if [ -z "$ISARET" ]; then indir_ve_ac; fi
+            if [ -z "$ISARET" ]; then indir_ve_ac; paket_dogrula; fi
         elif [ "$(paket_tarihi "$YENI")" -ge "$(paket_tarihi "$KURULU")" ]; then
             bildir=$YENI
         fi
@@ -637,7 +698,7 @@ if [ -z "$KURULU" ]; then
     fi
 elif [ -z "$YARIM" ] && [ "$YENI" = "$KURULU" ]; then
     echo "Hezarfen zaten güncel ($KURULU)."
-    if [ -z "$ISARET" ] || [ ! -f "$TARGET_FOLDER/$KURULU/demo-kur.sh" ]; then indir_ve_ac; fi
+    if [ -z "$ISARET" ] || [ ! -f "$TARGET_FOLDER/$KURULU/demo-kur.sh" ]; then indir_ve_ac; paket_dogrula; fi
     erisim_bul
     demo_kur "$KURULU"
     exit "$KOD"
@@ -655,6 +716,7 @@ fi
 
 onceki_acilan=$(satir "$ACILAN" 1)
 indir_ve_ac
+paket_dogrula
 
 # i. Buradan sonra çalışan uygulamaya dokunulur.
 erisim_bul

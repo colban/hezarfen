@@ -85,7 +85,9 @@ Betik sırasıyla şunları yapar:
 1. Bilgisayarı denetler: Linux/WSL2, çalışan Docker, Python 3, `curl`, `sha256sum`, `tar` ve indirme için en az 40 GB boş disk.
 2. Son sürümün parçalarını indirir. Bağlantı koparsa komutu yeniden çalıştırın; **kaldığı yerden devam eder**.
 3. Her parçanın ve birleşen paketin sağlamasını (SHA-256) denetler. Tek bir bayt bile bozuksa kurmaz. İşi biten parçaları ve arşivi kendisi siler.
-4. Paketi `~/hezarfen` klasörüne açar ve kurulumu başlatır. Kurulum, paketin ÇOLBAN imzasını doğrular; imzasız ya da değiştirilmiş paketi kurmaz.
+4. Paketi `~/hezarfen` klasörüne açar, imzasını ve dosya özetlerini doğrular, sonra kurulumu başlatır. İmzası ya da özeti tutmayan paketten hiçbir şey çalıştırmaz. İmzadan önce yayımlanan 1.0.0 paketini yalnız yayımlanan içerikle aynıysa kabul eder.
+
+Bu denetimin gücü `kur.sh` dosyasının doğruluğuna bağlıdır: betiği yalnız yukarıdaki adresten alın. Betiğin kendisi değiştirilmişse imza denetimi koruma sağlamaz. Betik “yayıncısı ayrıca doğrulanmadı” yazarsa denetim yalnız bozulmuş ya da imzasız paketi yakalar.
 
 Bilgisayarda HEZARFEN zaten kuruluysa bu komut yükseltme yapmaz: **kurulu sürümü yeniden başlatır** (uygulama kısa süre kapanır) ve yeni sürüm varsa haber verir. Yükseltmek için [9. bölüme](#9-yeni-sürüme-geçme) bakın.
 
@@ -224,7 +226,7 @@ curl -fsSL https://raw.githubusercontent.com/colban/hezarfen/main/kur.sh | sh -s
 
 Komut sırasıyla şunları yapar:
 
-1. Yeni paketi indirir ve doğrular. Bu sırada uygulama çalışmaya devam eder.
+1. Yeni paketi indirir, açar, imzasını ve dosya özetlerini doğrular. Bu sırada uygulama çalışmaya devam eder. Doğrulanmayan paket verilerinize hiç bağlanmaz; komut hiçbir şeyi değiştirmeden durur.
 2. **Verilerinizi denetler.** Yeni sürüm, verilerinizi değiştirmeden okumayı dener. Bu adım birkaç dakika sürebilir ve uygulama hâlâ çalışır. Okunamayan bir kayıt varsa komut “Yeni sürümün okuyamadığı veriler:” başlığıyla listeyi (ör. proje, kullanıcılar, lisans ve dosya yolu) yazar ve **hiçbir şeyi değiştirmeden durur**.
 3. Yedek için yer olup olmadığına bakar, sonra uygulamayı durdurur.
 4. Verinizi (projeler, kullanıcılar, lisans) `<kurulum klasörü>/yedek/<eski sürüm>_<tarih-saat>/istasyon-verisi.tar.gz` dosyasına yedekler; yanına `.sha256` özetini yazar.
@@ -297,6 +299,7 @@ Kurulum klasörü hiçbir seçenekle silinmez. Yer açmak için kendiniz silebil
 | `UYARI: Uygulamanın /dev/video... kamerasını açma yetkisi yok. ...` | Satırdaki `sudo` komutlarını, ardından kurulum komutunu çalıştırın. |
 | `BİLGİ: Basler kamera kullanılamıyor; ...` | 1.1.0 paketinde beklenen durumdur; kurulum sürer ([ayrıntı](#kamera-ve-ekran-kartı)). |
 | `HATA: OpenSSL bulunamadı; ...` | `sudo apt install openssl` sonrası kurulumu yeniden çalıştırın. |
+| `HATA: Paket imzası doğrulanamadı (...). ...` | Kurulu uygulama ve verileriniz değişmedi. Aynı komutu yeniden çalıştırın; paket baştan iner. Sürerse satırı destek@colban.com.tr adresine gönderin. |
 | `HATA: Paket imzası doğrulanamadı; ...` / `HATA: Bu paket imzalanmadan hazırlanmış; ...` | Paketi yalnız bu deponun Sürümler sayfasından yeniden indirin. Sürerse destek@colban.com.tr adresine yazın. |
 | `HATA: Arşiv bozuk. Arşivi yeniden kopyalayıp tekrar açın.` | Paketi yeniden indirin/kopyalayın, `sha256sum -c` ile doğrulayın. |
 | `HATA: İmaj yüklenemedi. Docker disk alanını kontrol edin.` | Docker diskinde yer açın, kurulum komutunu yeniden çalıştırın. |
