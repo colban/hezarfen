@@ -66,7 +66,7 @@ Tasarım ekranında 70 araç vardır. 36 görüntü işleme, 19 bulma ve ölçme
 
 <img src="docs/img/08-nobet.png" alt="NÖBET üretim ekranı" width="900">
 
-*Ekran görüntülerindeki bütün görüntüler yapay örnek görüntülerdir. Ekranlar 1.0.0 sürümünden alınmıştır; 1.1.0'da bazı pencereler farklı görünebilir.*
+*Ekran görüntülerindeki bütün görüntüler yapay örnek görüntülerdir. Ekranlar 1.0.0 sürümünden alınmıştır; 1.1.1'de bazı pencereler farklı görünebilir.*
 
 ## Hangi kameralar bağlanabilir?
 
@@ -165,6 +165,8 @@ Ayrıntılı, resimli anlatım: **[Kurulum ve İlk Kullanım Kılavuzu (PDF)](do
 
 **Gerekenler:** Ubuntu 24.04 ya da Windows 11 + WSL2 (Ubuntu 24.04), Docker, en az 45 GB boş disk (indirilen paket yaklaşık 8,66 GB, kurulu uygulama imajı yaklaşık 23 GB). Kurulum ve deneme için kamera, PLC ve NVIDIA ekran kartı gerekmez. Deneme süresince internet gerekir: bilgisayar günde en az bir kez `lisans.colban.com.tr` adresine HTTPS (TCP 443) ile ulaşmalıdır.
 
+> **1.1.0 ile üretim yapıyorsanız 1.1.1'e geçin:** 1.1.0'da disk doluyken **Üretimi durdur** isteği reddediliyor ve üretim çalışmaya devam ediyordu. 1.1.1 bunu düzeltir. Güncelleme komutu aşağıdadır ve üretimi durdurur; planlı bir duruşta yapın.
+
 > **1.0.0 kullanıyorsanız önce okuyun:** 1.1.0'da lisanssız kullanım koşulu değişti. Lisanssız kurulum artık süresiz değildir; 30 günlük, internetten onaylanan denemeyle çalışır ve süre bitince uygulama kapanır. Yükseltmeden önce [1.0.0'dan yükseltme](#100dan-yükseltme) bölümünü okuyun.
 
 Ubuntu penceresinde tek satır:
@@ -173,7 +175,7 @@ Ubuntu penceresinde tek satır:
 curl -fsSL https://raw.githubusercontent.com/colban/hezarfen/main/kur.sh | sh
 ```
 
-Komut, paketi bu sayfanın [Releases](https://github.com/colban/hezarfen/releases) bölümünden indirir (1.1.0: yaklaşık 8,66 GB, 5 parça). Ardından her parçayı doğrular, birleştirip kurar. Bitince şu satır görünür:
+Komut, paketi bu sayfanın [Releases](https://github.com/colban/hezarfen/releases) bölümünden indirir (1.1.1: yaklaşık 8,66 GB, 5 parça). Ardından her parçayı doğrular, birleştirip kurar. Bitince şu satır görünür:
 
 ```
 Hazır: tarayıcıda http://127.0.0.1:8080 adresini açın.
@@ -215,7 +217,7 @@ curl -fsSL https://raw.githubusercontent.com/colban/hezarfen/main/kur.sh | sh -s
 
 | Seçenek | Açıklama |
 | --- | --- |
-| `--surum TAG` | Belirli sürümü kurar (örn. `v1.1.0-e4fb32a6`; adlar Releases sayfasındadır). Verilmezse en son sürüm kurulur. |
+| `--surum TAG` | Belirli sürümü kurar (örn. `v1.1.1-396ed326`; adlar Releases sayfasındadır). Verilmezse en son sürüm kurulur. |
 | `--port PORT` | Uygulama portu. Verilmezse kurulu port korunur; ilk kurulumda 8080. |
 | `--klasor DIR` | Kurulum klasörü (varsayılan `~/hezarfen`). |
 | `--guncelle` | Kurulu uygulamayı yeni sürüme yükseltir ([önce okuyun](#100dan-yükseltme)). |
@@ -226,10 +228,10 @@ curl -fsSL https://raw.githubusercontent.com/colban/hezarfen/main/kur.sh | sh -s
 
 ```sh
 sha256sum -c PARTS.sha256
-cat hezarfen-musteri-2026-12-23-e4fb32a6.tar.gz.part-* > hezarfen-musteri-2026-12-23-e4fb32a6.tar.gz
-sha256sum -c hezarfen-musteri-2026-12-23-e4fb32a6.tar.gz.sha256
-tar -xzf hezarfen-musteri-2026-12-23-e4fb32a6.tar.gz
-cd hezarfen-musteri-2026-12-23-e4fb32a6 && sh demo-kur.sh 8080
+cat hezarfen-musteri-2026-12-25-396ed326.tar.gz.part-* > hezarfen-musteri-2026-12-25-396ed326.tar.gz
+sha256sum -c hezarfen-musteri-2026-12-25-396ed326.tar.gz.sha256
+tar -xzf hezarfen-musteri-2026-12-25-396ed326.tar.gz
+cd hezarfen-musteri-2026-12-25-396ed326 && sh demo-kur.sh 8080
 ```
 
 Başka bir sürüm indirdiyseniz komutlardaki adı indirdiğiniz dosyanın adıyla değiştirin.
@@ -295,7 +297,7 @@ Destek isterken parola, lisans dosyası ya da müşteri görüntüsü göndermey
 <summary>Yayın (yalnız ÇOLBAN personeli)</summary>
 
 ```sh
-bash scripts/yayinla.sh hezarfen-musteri-2026-12-23-e4fb32a6.tar.gz v1.1.0-e4fb32a6
+bash scripts/yayinla.sh hezarfen-musteri-2026-12-25-396ed326.tar.gz v1.1.1-396ed326
 ```
 
 Betik paketi doğrular, parçalara ayırır, `PARTS.sha256` ve `SURUM` dosyalarını yazar ve `gh release create ...` komutunu yazdırır (kendisi çalıştırmaz).

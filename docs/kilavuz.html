@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- HEZARFEN-Kurulum-Kilavuzu.pdf kaynağı. PDF: Chrome/Edge (Windows) --headless --no-pdf-header-footer --print-to-pdf=... -->
-<html lang="tr"><head><meta charset="utf-8"><title>HEZARFEN Kurulum ve İlk Kullanım Kılavuzu 1.1.0</title>
+<html lang="tr"><head><meta charset="utf-8"><title>HEZARFEN Kurulum ve İlk Kullanım Kılavuzu 1.1.1</title>
 <style>
 @page { size: A4; margin: 18mm 16mm 18mm 16mm; }
 * { box-sizing: border-box; }
@@ -35,7 +35,7 @@ tr { page-break-inside: avoid; } table.long { page-break-inside: auto; }
   <img src="img/colban-logo.png" alt="ÇOLBAN">
   <h1>HEZARFEN</h1>
   <div class="sub">Görüntü Denetim Yazılımı<br>Kurulum ve İlk Kullanım Kılavuzu</div>
-  <div class="meta">Sürüm 1.1.0 · Aralık 2026<br>ÇOLBAN · www.colban.com.tr</div>
+  <div class="meta">Sürüm 1.1.1 · Aralık 2026<br>ÇOLBAN · www.colban.com.tr</div>
 </section>
 
 <h2>İçindekiler</h2>
@@ -113,7 +113,7 @@ sudo usermod -aG docker $USER</pre></li>
 <h2 class="pb">5. Kamera ve ekran kartı</h2>
 <p>Kurulum betiği bilgisayardaki donanımı kendisi arar. Bulamadığı donanım kurulumu durdurmaz; her biri için <code>BİLGİ:</code> ile başlayan bir satır yazar.</p>
 <table>
-<tr><th style="width:24%">Donanım</th><th>1.1.0 paketinde</th></tr>
+<tr><th style="width:24%">Donanım</th><th>1.1.1 paketinde</th></tr>
 <tr><td>Ağ kamerası (RTSP)</td><td>Tasarım ve denemede çalışır. Kurulumda bir işlem gerekmez; kamerayı uygulamadan eklersiniz.</td></tr>
 <tr><td>USB kamera (UVC)</td><td>Tasarım ve denemede çalışır. Kamerayı kurulumdan önce takın. Betik, Ubuntu'nun gördüğü kameraları bağlar; <code>ls /dev/video*</code> ile bakabilirsiniz. Windows'a takılan kamera, Windows içindeki Ubuntu'da kendiliğinden görünmez.</td></tr>
 <tr><td>NVIDIA ekran kartı</td><td>NVIDIA sürücüsü ve NVIDIA Container Toolkit çalışıyorsa bağlanır. Yoksa uygulama işlemciyle çalışır.</td></tr>
@@ -144,10 +144,10 @@ sudo python3 -I -B installer/pylon.py --stage \
 <li>Kurulacak bilgisayarda dosyaları Ubuntu içindeki bir klasöre kopyalayın (Windows'taki <code>E:</code> sürücüsü Ubuntu'da <code>/mnt/e</code> olarak görünür), sonra:<pre>mkdir -p ~/hezarfen &amp;&amp; cd ~/hezarfen
 cp /mnt/e/hezarfen-musteri-* /mnt/e/PARTS.sha256 /mnt/e/SURUM .
 sha256sum -c PARTS.sha256
-cat hezarfen-musteri-*.part-* &gt; hezarfen-musteri-2026-12-23-e4fb32a6.tar.gz
-sha256sum -c hezarfen-musteri-2026-12-23-e4fb32a6.tar.gz.sha256
-tar -xzf hezarfen-musteri-2026-12-23-e4fb32a6.tar.gz
-cd hezarfen-musteri-2026-12-23-e4fb32a6
+cat hezarfen-musteri-*.part-* &gt; hezarfen-musteri-2026-12-25-396ed326.tar.gz
+sha256sum -c hezarfen-musteri-2026-12-25-396ed326.tar.gz.sha256
+tar -xzf hezarfen-musteri-2026-12-25-396ed326.tar.gz
+cd hezarfen-musteri-2026-12-25-396ed326
 sh demo-kur.sh 8080</pre>Başka bir sürüm indirdiyseniz komutlardaki adı indirdiğiniz dosyanın adıyla değiştirin. Doğrulama satırlarının sonunda <span class="ok">OK</span> yazmalıdır.</li>
 </ol>
 <div class="note">Kurulum bitince yer açmak için parçaları ve <code>.tar.gz</code> dosyasını silebilirsiniz. İnternetsiz ilk açılış 7. bölümdedir.</div>
@@ -176,7 +176,7 @@ sh demo-kur.sh 8080</pre>Başka bir sürüm indirdiyseniz komutlardaki adı indi
 </ol>
 <img class="shot" src="img/05-sonuc-ok-ng.png" alt="Tasarım ekranında deneme"><div class="cap">Deneme çalışırken Tasarım ekranı</div>
 <div class="note">Deneme sırasında makineye/PLC'ye hiçbir sinyal gönderilmez; deneme tamamen güvenlidir.</div>
-<p class="cap" style="margin-top:2mm">Ekran görüntüleri 1.0.0 sürümünden alınmıştır; 1.1.0'da bazı pencereler farklı görünebilir. Bütün görüntüler yapay örneklerdir.</p>
+<p class="cap" style="margin-top:2mm">Ekran görüntüleri 1.0.0 sürümünden alınmıştır; 1.1.1'de bazı pencereler farklı görünebilir. Bütün görüntüler yapay örneklerdir.</p>
 
 <h2 class="pb">9. 30 günlük deneme ve ticari lisans</h2>
 <h3>30 günlük deneme</h3>
