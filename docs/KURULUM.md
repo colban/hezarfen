@@ -1,6 +1,6 @@
 # HEZARFEN — Ayrıntılı Kurulum Rehberi
 
-> Resimli PDF hâli: [HEZARFEN Kurulum ve İlk Kullanım Kılavuzu](HEZARFEN-Kurulum-Kilavuzu.pdf) (1.1.1).
+> Resimli PDF hâli: [HEZARFEN Kurulum ve İlk Kullanım Kılavuzu](HEZARFEN-Kurulum-Kilavuzu.pdf) (1.1.2).
 
 > **1.0.0 kullanıyorsanız:** 1.1.0'da lisanssız kullanım koşulu değişti. Yükseltmeden önce [9. bölümü](#9-yeni-sürüme-geçme) okuyun.
 
@@ -26,7 +26,7 @@ Adımları sırayla uygulayın. Kod kutularındaki komutları olduğu gibi kopya
 |---|---|
 | İşletim sistemi | Windows 11 (64 bit) + WSL2 içinde Ubuntu 24.04, **ya da** doğrudan Ubuntu 24.04 |
 | İşlemci ve bellek | 64 bit x86 işlemci; en az 16 GB bellek önerilir |
-| Boş disk | En az **45 GB** (1.1.1: indirilen paket yaklaşık 8,66 GB, 5 parça; kurulu uygulama imajı yaklaşık 23 GB). Yükseltmede indirme için yine en az 40 GB, veri yedeği için ayrıca verinizin boyutu kadar yer ve yaklaşık 1 GB gerekir. |
+| Boş disk | En az **45 GB** (1.1.2: indirilen paket yaklaşık 8,66 GB, 5 parça; kurulu uygulama imajı yaklaşık 23 GB). Yükseltmede indirme için yine en az 40 GB, veri yedeği için ayrıca verinizin boyutu kadar yer ve yaklaşık 1 GB gerekir. |
 | Ekran kartı | Gerekmez. Çalışan bir NVIDIA kartı varsa kurulum onu bağlar ([ayrıntı](#kamera-ve-ekran-kartı)) |
 | Yetki | Bilgisayarda yönetici hakları (Ubuntu'da `sudo`) |
 | İnternet | Kurulum sırasında (Ubuntu, Docker ve paket indirmesi) ve 30 günlük deneme boyunca. Denemede bilgisayar ilk açılışta ve sonra günde en az bir kez `lisans.colban.com.tr` adresine HTTPS (TCP 443) ile ulaşmalıdır; güvenlik duvarında bu çıkışa izin verin. Geçerli ticari lisans yüklü bilgisayar internet istemez. |
@@ -95,7 +95,7 @@ Seçenekler (komutu indirip çalıştırarak):
 
 ```sh
 curl -fsSLO https://raw.githubusercontent.com/colban/hezarfen/main/kur.sh
-sh kur.sh --port 8090 --klasor ~/hezarfen --surum v1.1.1-396ed326
+sh kur.sh --port 8090 --klasor ~/hezarfen --surum v1.1.2-443114cc
 ```
 
 | Seçenek | Anlamı | Varsayılan |
@@ -107,7 +107,7 @@ sh kur.sh --port 8090 --klasor ~/hezarfen --surum v1.1.1-396ed326
 
 ### 4.2 Sürümler sayfasından elle kurulum
 
-1. Bu deponun **Releases (Sürümler)** sayfasını açın ve kurmak istediğiniz sürümün tüm dosyalarını indirin: 1.1.1 için `hezarfen-musteri-2026-12-25-396ed326.tar.gz.part-aa` … `.part-ae` (5 parça, toplam yaklaşık 8,66 GB), `hezarfen-musteri-2026-12-25-396ed326.tar.gz.sha256`, `PARTS.sha256` ve `SURUM`.
+1. Bu deponun **Releases (Sürümler)** sayfasını açın ve kurmak istediğiniz sürümün tüm dosyalarını indirin: 1.1.2 için `hezarfen-musteri-2026-12-26-443114cc.tar.gz.part-aa` … `.part-ae` (5 parça, toplam yaklaşık 8,66 GB), `hezarfen-musteri-2026-12-26-443114cc.tar.gz.sha256`, `PARTS.sha256` ve `SURUM`.
 2. Dosyaları Ubuntu'da tek bir klasöre koyun (önerilen: `~/hezarfen`; ileride yükseltme ve kaldırma komutları bu klasöre bakar) ve doğrulayın:
    ```sh
    sha256sum -c PARTS.sha256
